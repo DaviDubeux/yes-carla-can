@@ -61,3 +61,70 @@ def test_spoofed_command_moves_the_joint():
     assert moved > 0.3, f"joint should track positive spoof setpoint, got {moved}"
     attacker.shutdown()
     b.bus.shutdown()
+
+
+# A floating base (free joint) shifts every joint's qpos/qvel index — the exact case the real T1
+# (models/T1_23dof.xml) hits. We can't load the T1 here without its meshes, so this synthetic model
+# with a free base + two real T1 joint names proves the per-joint qpos/dof addressing and that a
+# spoof hits only the targeted joint.
+_FREEBASE_MJCF = """
+<mujoco model="freebase2">
+  <option timestep="0.001" gravity="0 0 0"/>
+  <worldbody>
+    <body name="base" pos="0 0 1">
+      <freejoint/>
+      <geom type="box" size="0.1 0.1 0.1" mass="3"/>
+      <body name="l" pos="0.15 0 0">
+        <joint name="left_knee_pitch_joint" type="hinge" axis="0 1 0" damping="0.1"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.3" size="0.02" mass="0.5"/>
+      </body>
+      <body name="r" pos="-0.15 0 0">
+        <joint name="right_knee_pitch_joint" type="hinge" axis="0 1 0" damping="0.1"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.3" size="0.02" mass="0.5"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="left_knee_pitch_joint" joint="left_knee_pitch_joint" ctrlrange="-200 200"/>
+    <motor name="right_knee_pitch_joint" joint="right_knee_pitch_joint" ctrlrange="-200 200"/>
+  </actuator>
+</mujoco>
+"""
+
+
+def test_freebase_multijoint_mapping_and_isolated_spoof(tmp_path):
+    from mujoco_can_bridge import MujocoCanBridge
+    model_path = tmp_path / "freebase2.xml"
+    model_path.write_text(_FREEBASE_MJCF)
+    bus = can.Bus(interface="virtual", channel="fb2", receive_own_messages=True)
+    b = MujocoCanBridge(str(model_path), DBC, bus=bus)
+
+    # both named joints wired, and the free base (7 qpos / 6 dof) shifted their addresses off zero
+    names = {bind.name for bind in b.bindings}
+    assert names == {"left_knee_pitch_joint", "right_knee_pitch_joint"}
+    left = next(bind for bind in b.bindings if bind.name == "left_knee_pitch_joint")
+    assert left.qadr >= 7 and left.vadr >= 6   # past the free joint
+
+    attacker = can.Bus(interface="virtual", channel="fb2", receive_own_messages=False)
+    cmd = b.db.get_message_by_name("left_knee_pitch_joint_MIT_CMD")
+    frame = can.Message(arbitration_id=cmd.frame_id, is_extended_id=False,
+                        data=cmd.encode({"left_knee_pitch_joint_MIT_P_DES": 1.2,
+                                         "left_knee_pitch_joint_MIT_V_DES": 0.0,
+                                         "left_knee_pitch_joint_MIT_KP": 120.0,
+                                         "left_knee_pitch_joint_MIT_KD": 3.0,
+                                         "left_knee_pitch_joint_MIT_T_FF": 0.0}))
+    right = next(bind for bind in b.bindings if bind.name == "right_knee_pitch_joint")
+    l0, r0 = float(b.data.qpos[left.qadr]), float(b.data.qpos[right.qadr])
+    for _ in range(400):
+        attacker.send(frame)
+        b.tick()
+    lmoved, rmoved = float(b.data.qpos[left.qadr]), float(b.data.qpos[right.qadr])
+
+    # spoofed joint tracks its setpoint; the un-commanded joint only drifts via free-base recoil,
+    # so it moves, but far less than the directly-driven one.
+    assert lmoved > 0.6, f"spoofed joint did not track positive setpoint: {l0} -> {lmoved}"
+    assert abs(lmoved - l0) > 2 * abs(rmoved - r0), (
+        f"spoofed joint should move much more than the un-spoofed one: "
+        f"left {l0}->{lmoved}, right {r0}->{rmoved}")
+    attacker.shutdown()
+    b.bus.shutdown()

@@ -177,3 +177,8 @@ pyrightconfig.json
 # Donwloaded CARLA simulator files
 carla-0-9-15/**
 carla-0-9-15.tar.gz
+
+# Booster T1 model assets — vendored from dev/booster_assets (large/proprietary), kept out of git.
+# The pendulum stand-in (models/dm_pendulum.xml) stays tracked; the tests need it.
+models/meshes/
+models/T1_23dof.xml

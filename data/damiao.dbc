@@ -10,108 +10,583 @@ NS_ :
 
 BS_:
 
-BU_: MASTER HIP_PITCH_L KNEE_L ANKLE_L SHOULDER_L
+BU_: MASTER aahead_yaw_joint aahead_pitch_joint left_shoulder_pitch_joint left_shoulder_roll_joint left_elbow_pitch_joint left_elbow_yaw_joint right_shoulder_pitch_joint right_shoulder_roll_joint right_elbow_pitch_joint right_elbow_yaw_joint waist_yaw_joint left_hip_pitch_joint left_hip_roll_joint left_hip_yaw_joint left_knee_pitch_joint left_ankle_pitch_joint left_ankle_roll_joint right_hip_pitch_joint right_hip_roll_joint right_hip_yaw_joint right_knee_pitch_joint right_ankle_pitch_joint right_ankle_roll_joint
 
-BO_ 1 HIP_PITCH_L_MIT_CMD: 8 MASTER
- SG_ HIP_PITCH_L_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" HIP_PITCH_L
- SG_ HIP_PITCH_L_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" HIP_PITCH_L
- SG_ HIP_PITCH_L_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" HIP_PITCH_L
- SG_ HIP_PITCH_L_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" HIP_PITCH_L
- SG_ HIP_PITCH_L_MIT_T_FF : 51|12@0+ (0.0263736263736,-54) [-54|54] "N.m" HIP_PITCH_L
+BO_ 1 aahead_yaw_joint_MIT_CMD: 8 MASTER
+ SG_ aahead_yaw_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" aahead_yaw_joint
+ SG_ aahead_yaw_joint_MIT_V_DES : 23|12@0+ (0.014652014652,-30) [-30|30] "rad/s" aahead_yaw_joint
+ SG_ aahead_yaw_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" aahead_yaw_joint
+ SG_ aahead_yaw_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" aahead_yaw_joint
+ SG_ aahead_yaw_joint_MIT_T_FF : 51|12@0+ (0.004884004884,-10) [-10|10] "N.m" aahead_yaw_joint
 
-BO_ 257 HIP_PITCH_L_POS_VEL: 8 MASTER
- SG_ HIP_PITCH_L_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" HIP_PITCH_L
- SG_ HIP_PITCH_L_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" HIP_PITCH_L
+BO_ 257 aahead_yaw_joint_POS_VEL: 8 MASTER
+ SG_ aahead_yaw_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" aahead_yaw_joint
+ SG_ aahead_yaw_joint_PV_V_DES : 32|32@1- (1,0) [-30|30] "rad/s" aahead_yaw_joint
 
-BO_ 513 HIP_PITCH_L_VEL: 8 MASTER
- SG_ HIP_PITCH_L_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" HIP_PITCH_L
+BO_ 513 aahead_yaw_joint_VEL: 8 MASTER
+ SG_ aahead_yaw_joint_VEL_V_DES : 0|32@1- (1,0) [-30|30] "rad/s" aahead_yaw_joint
 
-BO_ 17 HIP_PITCH_L_FB: 8 HIP_PITCH_L
- SG_ HIP_PITCH_L_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
- SG_ HIP_PITCH_L_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
- SG_ HIP_PITCH_L_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
- SG_ HIP_PITCH_L_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
- SG_ HIP_PITCH_L_FB_TORQUE : 35|12@0+ (0.0263736263736,-54) [-54|54] "N.m" MASTER
- SG_ HIP_PITCH_L_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
- SG_ HIP_PITCH_L_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+BO_ 1025 aahead_yaw_joint_FB: 8 aahead_yaw_joint
+ SG_ aahead_yaw_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ aahead_yaw_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ aahead_yaw_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ aahead_yaw_joint_FB_VEL : 31|12@0+ (0.014652014652,-30) [-30|30] "rad/s" MASTER
+ SG_ aahead_yaw_joint_FB_TORQUE : 35|12@0+ (0.004884004884,-10) [-10|10] "N.m" MASTER
+ SG_ aahead_yaw_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ aahead_yaw_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
 
-BO_ 2 KNEE_L_MIT_CMD: 8 MASTER
- SG_ KNEE_L_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" KNEE_L
- SG_ KNEE_L_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" KNEE_L
- SG_ KNEE_L_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" KNEE_L
- SG_ KNEE_L_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" KNEE_L
- SG_ KNEE_L_MIT_T_FF : 51|12@0+ (0.0263736263736,-54) [-54|54] "N.m" KNEE_L
+BO_ 2 aahead_pitch_joint_MIT_CMD: 8 MASTER
+ SG_ aahead_pitch_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" aahead_pitch_joint
+ SG_ aahead_pitch_joint_MIT_V_DES : 23|12@0+ (0.014652014652,-30) [-30|30] "rad/s" aahead_pitch_joint
+ SG_ aahead_pitch_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" aahead_pitch_joint
+ SG_ aahead_pitch_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" aahead_pitch_joint
+ SG_ aahead_pitch_joint_MIT_T_FF : 51|12@0+ (0.004884004884,-10) [-10|10] "N.m" aahead_pitch_joint
 
-BO_ 258 KNEE_L_POS_VEL: 8 MASTER
- SG_ KNEE_L_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" KNEE_L
- SG_ KNEE_L_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" KNEE_L
+BO_ 258 aahead_pitch_joint_POS_VEL: 8 MASTER
+ SG_ aahead_pitch_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" aahead_pitch_joint
+ SG_ aahead_pitch_joint_PV_V_DES : 32|32@1- (1,0) [-30|30] "rad/s" aahead_pitch_joint
 
-BO_ 514 KNEE_L_VEL: 8 MASTER
- SG_ KNEE_L_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" KNEE_L
+BO_ 514 aahead_pitch_joint_VEL: 8 MASTER
+ SG_ aahead_pitch_joint_VEL_V_DES : 0|32@1- (1,0) [-30|30] "rad/s" aahead_pitch_joint
 
-BO_ 18 KNEE_L_FB: 8 KNEE_L
- SG_ KNEE_L_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
- SG_ KNEE_L_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
- SG_ KNEE_L_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
- SG_ KNEE_L_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
- SG_ KNEE_L_FB_TORQUE : 35|12@0+ (0.0263736263736,-54) [-54|54] "N.m" MASTER
- SG_ KNEE_L_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
- SG_ KNEE_L_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+BO_ 1026 aahead_pitch_joint_FB: 8 aahead_pitch_joint
+ SG_ aahead_pitch_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ aahead_pitch_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ aahead_pitch_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ aahead_pitch_joint_FB_VEL : 31|12@0+ (0.014652014652,-30) [-30|30] "rad/s" MASTER
+ SG_ aahead_pitch_joint_FB_TORQUE : 35|12@0+ (0.004884004884,-10) [-10|10] "N.m" MASTER
+ SG_ aahead_pitch_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ aahead_pitch_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
 
-BO_ 3 ANKLE_L_MIT_CMD: 8 MASTER
- SG_ ANKLE_L_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" ANKLE_L
- SG_ ANKLE_L_MIT_V_DES : 23|12@0+ (0.0039072039072,-8) [-8|8] "rad/s" ANKLE_L
- SG_ ANKLE_L_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" ANKLE_L
- SG_ ANKLE_L_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" ANKLE_L
- SG_ ANKLE_L_MIT_T_FF : 51|12@0+ (0.0136752136752,-28) [-28|28] "N.m" ANKLE_L
+BO_ 3 left_shoulder_pitch_joint_MIT_CMD: 8 MASTER
+ SG_ left_shoulder_pitch_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" left_shoulder_pitch_joint
+ SG_ left_shoulder_pitch_joint_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" left_shoulder_pitch_joint
+ SG_ left_shoulder_pitch_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" left_shoulder_pitch_joint
+ SG_ left_shoulder_pitch_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" left_shoulder_pitch_joint
+ SG_ left_shoulder_pitch_joint_MIT_T_FF : 51|12@0+ (0.019536019536,-40) [-40|40] "N.m" left_shoulder_pitch_joint
 
-BO_ 259 ANKLE_L_POS_VEL: 8 MASTER
- SG_ ANKLE_L_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" ANKLE_L
- SG_ ANKLE_L_PV_V_DES : 32|32@1- (1,0) [-8|8] "rad/s" ANKLE_L
+BO_ 259 left_shoulder_pitch_joint_POS_VEL: 8 MASTER
+ SG_ left_shoulder_pitch_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" left_shoulder_pitch_joint
+ SG_ left_shoulder_pitch_joint_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" left_shoulder_pitch_joint
 
-BO_ 515 ANKLE_L_VEL: 8 MASTER
- SG_ ANKLE_L_VEL_V_DES : 0|32@1- (1,0) [-8|8] "rad/s" ANKLE_L
+BO_ 515 left_shoulder_pitch_joint_VEL: 8 MASTER
+ SG_ left_shoulder_pitch_joint_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" left_shoulder_pitch_joint
 
-BO_ 19 ANKLE_L_FB: 8 ANKLE_L
- SG_ ANKLE_L_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
- SG_ ANKLE_L_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
- SG_ ANKLE_L_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
- SG_ ANKLE_L_FB_VEL : 31|12@0+ (0.0039072039072,-8) [-8|8] "rad/s" MASTER
- SG_ ANKLE_L_FB_TORQUE : 35|12@0+ (0.0136752136752,-28) [-28|28] "N.m" MASTER
- SG_ ANKLE_L_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
- SG_ ANKLE_L_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+BO_ 1027 left_shoulder_pitch_joint_FB: 8 left_shoulder_pitch_joint
+ SG_ left_shoulder_pitch_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_shoulder_pitch_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_shoulder_pitch_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ left_shoulder_pitch_joint_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
+ SG_ left_shoulder_pitch_joint_FB_TORQUE : 35|12@0+ (0.019536019536,-40) [-40|40] "N.m" MASTER
+ SG_ left_shoulder_pitch_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ left_shoulder_pitch_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
 
-BO_ 4 SHOULDER_L_MIT_CMD: 8 MASTER
- SG_ SHOULDER_L_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" SHOULDER_L
- SG_ SHOULDER_L_MIT_V_DES : 23|12@0+ (0.014652014652,-30) [-30|30] "rad/s" SHOULDER_L
- SG_ SHOULDER_L_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" SHOULDER_L
- SG_ SHOULDER_L_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" SHOULDER_L
- SG_ SHOULDER_L_MIT_T_FF : 51|12@0+ (0.004884004884,-10) [-10|10] "N.m" SHOULDER_L
+BO_ 4 left_shoulder_roll_joint_MIT_CMD: 8 MASTER
+ SG_ left_shoulder_roll_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" left_shoulder_roll_joint
+ SG_ left_shoulder_roll_joint_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" left_shoulder_roll_joint
+ SG_ left_shoulder_roll_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" left_shoulder_roll_joint
+ SG_ left_shoulder_roll_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" left_shoulder_roll_joint
+ SG_ left_shoulder_roll_joint_MIT_T_FF : 51|12@0+ (0.019536019536,-40) [-40|40] "N.m" left_shoulder_roll_joint
 
-BO_ 260 SHOULDER_L_POS_VEL: 8 MASTER
- SG_ SHOULDER_L_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" SHOULDER_L
- SG_ SHOULDER_L_PV_V_DES : 32|32@1- (1,0) [-30|30] "rad/s" SHOULDER_L
+BO_ 260 left_shoulder_roll_joint_POS_VEL: 8 MASTER
+ SG_ left_shoulder_roll_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" left_shoulder_roll_joint
+ SG_ left_shoulder_roll_joint_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" left_shoulder_roll_joint
 
-BO_ 516 SHOULDER_L_VEL: 8 MASTER
- SG_ SHOULDER_L_VEL_V_DES : 0|32@1- (1,0) [-30|30] "rad/s" SHOULDER_L
+BO_ 516 left_shoulder_roll_joint_VEL: 8 MASTER
+ SG_ left_shoulder_roll_joint_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" left_shoulder_roll_joint
 
-BO_ 20 SHOULDER_L_FB: 8 SHOULDER_L
- SG_ SHOULDER_L_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
- SG_ SHOULDER_L_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
- SG_ SHOULDER_L_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
- SG_ SHOULDER_L_FB_VEL : 31|12@0+ (0.014652014652,-30) [-30|30] "rad/s" MASTER
- SG_ SHOULDER_L_FB_TORQUE : 35|12@0+ (0.004884004884,-10) [-10|10] "N.m" MASTER
- SG_ SHOULDER_L_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
- SG_ SHOULDER_L_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+BO_ 1028 left_shoulder_roll_joint_FB: 8 left_shoulder_roll_joint
+ SG_ left_shoulder_roll_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_shoulder_roll_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_shoulder_roll_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ left_shoulder_roll_joint_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
+ SG_ left_shoulder_roll_joint_FB_TORQUE : 35|12@0+ (0.019536019536,-40) [-40|40] "N.m" MASTER
+ SG_ left_shoulder_roll_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ left_shoulder_roll_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
 
-CM_ BO_ 1 "DM8009 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
-CM_ BO_ 17 "DM8009 feedback, MST_ID 0x11.";
-CM_ BO_ 2 "DM8009 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
-CM_ BO_ 18 "DM8009 feedback, MST_ID 0x12.";
-CM_ BO_ 3 "DM4340 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
-CM_ BO_ 19 "DM4340 feedback, MST_ID 0x13.";
-CM_ BO_ 4 "DM4310 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
-CM_ BO_ 20 "DM4310 feedback, MST_ID 0x14.";
+BO_ 5 left_elbow_pitch_joint_MIT_CMD: 8 MASTER
+ SG_ left_elbow_pitch_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" left_elbow_pitch_joint
+ SG_ left_elbow_pitch_joint_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" left_elbow_pitch_joint
+ SG_ left_elbow_pitch_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" left_elbow_pitch_joint
+ SG_ left_elbow_pitch_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" left_elbow_pitch_joint
+ SG_ left_elbow_pitch_joint_MIT_T_FF : 51|12@0+ (0.019536019536,-40) [-40|40] "N.m" left_elbow_pitch_joint
+
+BO_ 261 left_elbow_pitch_joint_POS_VEL: 8 MASTER
+ SG_ left_elbow_pitch_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" left_elbow_pitch_joint
+ SG_ left_elbow_pitch_joint_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" left_elbow_pitch_joint
+
+BO_ 517 left_elbow_pitch_joint_VEL: 8 MASTER
+ SG_ left_elbow_pitch_joint_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" left_elbow_pitch_joint
+
+BO_ 1029 left_elbow_pitch_joint_FB: 8 left_elbow_pitch_joint
+ SG_ left_elbow_pitch_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_elbow_pitch_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_elbow_pitch_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ left_elbow_pitch_joint_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
+ SG_ left_elbow_pitch_joint_FB_TORQUE : 35|12@0+ (0.019536019536,-40) [-40|40] "N.m" MASTER
+ SG_ left_elbow_pitch_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ left_elbow_pitch_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 6 left_elbow_yaw_joint_MIT_CMD: 8 MASTER
+ SG_ left_elbow_yaw_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" left_elbow_yaw_joint
+ SG_ left_elbow_yaw_joint_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" left_elbow_yaw_joint
+ SG_ left_elbow_yaw_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" left_elbow_yaw_joint
+ SG_ left_elbow_yaw_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" left_elbow_yaw_joint
+ SG_ left_elbow_yaw_joint_MIT_T_FF : 51|12@0+ (0.019536019536,-40) [-40|40] "N.m" left_elbow_yaw_joint
+
+BO_ 262 left_elbow_yaw_joint_POS_VEL: 8 MASTER
+ SG_ left_elbow_yaw_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" left_elbow_yaw_joint
+ SG_ left_elbow_yaw_joint_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" left_elbow_yaw_joint
+
+BO_ 518 left_elbow_yaw_joint_VEL: 8 MASTER
+ SG_ left_elbow_yaw_joint_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" left_elbow_yaw_joint
+
+BO_ 1030 left_elbow_yaw_joint_FB: 8 left_elbow_yaw_joint
+ SG_ left_elbow_yaw_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_elbow_yaw_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_elbow_yaw_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ left_elbow_yaw_joint_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
+ SG_ left_elbow_yaw_joint_FB_TORQUE : 35|12@0+ (0.019536019536,-40) [-40|40] "N.m" MASTER
+ SG_ left_elbow_yaw_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ left_elbow_yaw_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 7 right_shoulder_pitch_joint_MIT_CMD: 8 MASTER
+ SG_ right_shoulder_pitch_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" right_shoulder_pitch_joint
+ SG_ right_shoulder_pitch_joint_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" right_shoulder_pitch_joint
+ SG_ right_shoulder_pitch_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" right_shoulder_pitch_joint
+ SG_ right_shoulder_pitch_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" right_shoulder_pitch_joint
+ SG_ right_shoulder_pitch_joint_MIT_T_FF : 51|12@0+ (0.019536019536,-40) [-40|40] "N.m" right_shoulder_pitch_joint
+
+BO_ 263 right_shoulder_pitch_joint_POS_VEL: 8 MASTER
+ SG_ right_shoulder_pitch_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" right_shoulder_pitch_joint
+ SG_ right_shoulder_pitch_joint_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" right_shoulder_pitch_joint
+
+BO_ 519 right_shoulder_pitch_joint_VEL: 8 MASTER
+ SG_ right_shoulder_pitch_joint_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" right_shoulder_pitch_joint
+
+BO_ 1031 right_shoulder_pitch_joint_FB: 8 right_shoulder_pitch_joint
+ SG_ right_shoulder_pitch_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_shoulder_pitch_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_shoulder_pitch_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ right_shoulder_pitch_joint_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
+ SG_ right_shoulder_pitch_joint_FB_TORQUE : 35|12@0+ (0.019536019536,-40) [-40|40] "N.m" MASTER
+ SG_ right_shoulder_pitch_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ right_shoulder_pitch_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 8 right_shoulder_roll_joint_MIT_CMD: 8 MASTER
+ SG_ right_shoulder_roll_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" right_shoulder_roll_joint
+ SG_ right_shoulder_roll_joint_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" right_shoulder_roll_joint
+ SG_ right_shoulder_roll_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" right_shoulder_roll_joint
+ SG_ right_shoulder_roll_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" right_shoulder_roll_joint
+ SG_ right_shoulder_roll_joint_MIT_T_FF : 51|12@0+ (0.019536019536,-40) [-40|40] "N.m" right_shoulder_roll_joint
+
+BO_ 264 right_shoulder_roll_joint_POS_VEL: 8 MASTER
+ SG_ right_shoulder_roll_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" right_shoulder_roll_joint
+ SG_ right_shoulder_roll_joint_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" right_shoulder_roll_joint
+
+BO_ 520 right_shoulder_roll_joint_VEL: 8 MASTER
+ SG_ right_shoulder_roll_joint_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" right_shoulder_roll_joint
+
+BO_ 1032 right_shoulder_roll_joint_FB: 8 right_shoulder_roll_joint
+ SG_ right_shoulder_roll_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_shoulder_roll_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_shoulder_roll_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ right_shoulder_roll_joint_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
+ SG_ right_shoulder_roll_joint_FB_TORQUE : 35|12@0+ (0.019536019536,-40) [-40|40] "N.m" MASTER
+ SG_ right_shoulder_roll_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ right_shoulder_roll_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 9 right_elbow_pitch_joint_MIT_CMD: 8 MASTER
+ SG_ right_elbow_pitch_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" right_elbow_pitch_joint
+ SG_ right_elbow_pitch_joint_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" right_elbow_pitch_joint
+ SG_ right_elbow_pitch_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" right_elbow_pitch_joint
+ SG_ right_elbow_pitch_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" right_elbow_pitch_joint
+ SG_ right_elbow_pitch_joint_MIT_T_FF : 51|12@0+ (0.019536019536,-40) [-40|40] "N.m" right_elbow_pitch_joint
+
+BO_ 265 right_elbow_pitch_joint_POS_VEL: 8 MASTER
+ SG_ right_elbow_pitch_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" right_elbow_pitch_joint
+ SG_ right_elbow_pitch_joint_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" right_elbow_pitch_joint
+
+BO_ 521 right_elbow_pitch_joint_VEL: 8 MASTER
+ SG_ right_elbow_pitch_joint_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" right_elbow_pitch_joint
+
+BO_ 1033 right_elbow_pitch_joint_FB: 8 right_elbow_pitch_joint
+ SG_ right_elbow_pitch_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_elbow_pitch_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_elbow_pitch_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ right_elbow_pitch_joint_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
+ SG_ right_elbow_pitch_joint_FB_TORQUE : 35|12@0+ (0.019536019536,-40) [-40|40] "N.m" MASTER
+ SG_ right_elbow_pitch_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ right_elbow_pitch_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 10 right_elbow_yaw_joint_MIT_CMD: 8 MASTER
+ SG_ right_elbow_yaw_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" right_elbow_yaw_joint
+ SG_ right_elbow_yaw_joint_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" right_elbow_yaw_joint
+ SG_ right_elbow_yaw_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" right_elbow_yaw_joint
+ SG_ right_elbow_yaw_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" right_elbow_yaw_joint
+ SG_ right_elbow_yaw_joint_MIT_T_FF : 51|12@0+ (0.019536019536,-40) [-40|40] "N.m" right_elbow_yaw_joint
+
+BO_ 266 right_elbow_yaw_joint_POS_VEL: 8 MASTER
+ SG_ right_elbow_yaw_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" right_elbow_yaw_joint
+ SG_ right_elbow_yaw_joint_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" right_elbow_yaw_joint
+
+BO_ 522 right_elbow_yaw_joint_VEL: 8 MASTER
+ SG_ right_elbow_yaw_joint_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" right_elbow_yaw_joint
+
+BO_ 1034 right_elbow_yaw_joint_FB: 8 right_elbow_yaw_joint
+ SG_ right_elbow_yaw_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_elbow_yaw_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_elbow_yaw_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ right_elbow_yaw_joint_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
+ SG_ right_elbow_yaw_joint_FB_TORQUE : 35|12@0+ (0.019536019536,-40) [-40|40] "N.m" MASTER
+ SG_ right_elbow_yaw_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ right_elbow_yaw_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 11 waist_yaw_joint_MIT_CMD: 8 MASTER
+ SG_ waist_yaw_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" waist_yaw_joint
+ SG_ waist_yaw_joint_MIT_V_DES : 23|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" waist_yaw_joint
+ SG_ waist_yaw_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" waist_yaw_joint
+ SG_ waist_yaw_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" waist_yaw_joint
+ SG_ waist_yaw_joint_MIT_T_FF : 51|12@0+ (0.0976800976801,-200) [-200|200] "N.m" waist_yaw_joint
+
+BO_ 267 waist_yaw_joint_POS_VEL: 8 MASTER
+ SG_ waist_yaw_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" waist_yaw_joint
+ SG_ waist_yaw_joint_PV_V_DES : 32|32@1- (1,0) [-20|20] "rad/s" waist_yaw_joint
+
+BO_ 523 waist_yaw_joint_VEL: 8 MASTER
+ SG_ waist_yaw_joint_VEL_V_DES : 0|32@1- (1,0) [-20|20] "rad/s" waist_yaw_joint
+
+BO_ 1035 waist_yaw_joint_FB: 8 waist_yaw_joint
+ SG_ waist_yaw_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ waist_yaw_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ waist_yaw_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ waist_yaw_joint_FB_VEL : 31|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" MASTER
+ SG_ waist_yaw_joint_FB_TORQUE : 35|12@0+ (0.0976800976801,-200) [-200|200] "N.m" MASTER
+ SG_ waist_yaw_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ waist_yaw_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 12 left_hip_pitch_joint_MIT_CMD: 8 MASTER
+ SG_ left_hip_pitch_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" left_hip_pitch_joint
+ SG_ left_hip_pitch_joint_MIT_V_DES : 23|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" left_hip_pitch_joint
+ SG_ left_hip_pitch_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" left_hip_pitch_joint
+ SG_ left_hip_pitch_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" left_hip_pitch_joint
+ SG_ left_hip_pitch_joint_MIT_T_FF : 51|12@0+ (0.0976800976801,-200) [-200|200] "N.m" left_hip_pitch_joint
+
+BO_ 268 left_hip_pitch_joint_POS_VEL: 8 MASTER
+ SG_ left_hip_pitch_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" left_hip_pitch_joint
+ SG_ left_hip_pitch_joint_PV_V_DES : 32|32@1- (1,0) [-20|20] "rad/s" left_hip_pitch_joint
+
+BO_ 524 left_hip_pitch_joint_VEL: 8 MASTER
+ SG_ left_hip_pitch_joint_VEL_V_DES : 0|32@1- (1,0) [-20|20] "rad/s" left_hip_pitch_joint
+
+BO_ 1036 left_hip_pitch_joint_FB: 8 left_hip_pitch_joint
+ SG_ left_hip_pitch_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_hip_pitch_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_hip_pitch_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ left_hip_pitch_joint_FB_VEL : 31|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" MASTER
+ SG_ left_hip_pitch_joint_FB_TORQUE : 35|12@0+ (0.0976800976801,-200) [-200|200] "N.m" MASTER
+ SG_ left_hip_pitch_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ left_hip_pitch_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 13 left_hip_roll_joint_MIT_CMD: 8 MASTER
+ SG_ left_hip_roll_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" left_hip_roll_joint
+ SG_ left_hip_roll_joint_MIT_V_DES : 23|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" left_hip_roll_joint
+ SG_ left_hip_roll_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" left_hip_roll_joint
+ SG_ left_hip_roll_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" left_hip_roll_joint
+ SG_ left_hip_roll_joint_MIT_T_FF : 51|12@0+ (0.0976800976801,-200) [-200|200] "N.m" left_hip_roll_joint
+
+BO_ 269 left_hip_roll_joint_POS_VEL: 8 MASTER
+ SG_ left_hip_roll_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" left_hip_roll_joint
+ SG_ left_hip_roll_joint_PV_V_DES : 32|32@1- (1,0) [-20|20] "rad/s" left_hip_roll_joint
+
+BO_ 525 left_hip_roll_joint_VEL: 8 MASTER
+ SG_ left_hip_roll_joint_VEL_V_DES : 0|32@1- (1,0) [-20|20] "rad/s" left_hip_roll_joint
+
+BO_ 1037 left_hip_roll_joint_FB: 8 left_hip_roll_joint
+ SG_ left_hip_roll_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_hip_roll_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_hip_roll_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ left_hip_roll_joint_FB_VEL : 31|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" MASTER
+ SG_ left_hip_roll_joint_FB_TORQUE : 35|12@0+ (0.0976800976801,-200) [-200|200] "N.m" MASTER
+ SG_ left_hip_roll_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ left_hip_roll_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 14 left_hip_yaw_joint_MIT_CMD: 8 MASTER
+ SG_ left_hip_yaw_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" left_hip_yaw_joint
+ SG_ left_hip_yaw_joint_MIT_V_DES : 23|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" left_hip_yaw_joint
+ SG_ left_hip_yaw_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" left_hip_yaw_joint
+ SG_ left_hip_yaw_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" left_hip_yaw_joint
+ SG_ left_hip_yaw_joint_MIT_T_FF : 51|12@0+ (0.0976800976801,-200) [-200|200] "N.m" left_hip_yaw_joint
+
+BO_ 270 left_hip_yaw_joint_POS_VEL: 8 MASTER
+ SG_ left_hip_yaw_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" left_hip_yaw_joint
+ SG_ left_hip_yaw_joint_PV_V_DES : 32|32@1- (1,0) [-20|20] "rad/s" left_hip_yaw_joint
+
+BO_ 526 left_hip_yaw_joint_VEL: 8 MASTER
+ SG_ left_hip_yaw_joint_VEL_V_DES : 0|32@1- (1,0) [-20|20] "rad/s" left_hip_yaw_joint
+
+BO_ 1038 left_hip_yaw_joint_FB: 8 left_hip_yaw_joint
+ SG_ left_hip_yaw_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_hip_yaw_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_hip_yaw_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ left_hip_yaw_joint_FB_VEL : 31|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" MASTER
+ SG_ left_hip_yaw_joint_FB_TORQUE : 35|12@0+ (0.0976800976801,-200) [-200|200] "N.m" MASTER
+ SG_ left_hip_yaw_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ left_hip_yaw_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 15 left_knee_pitch_joint_MIT_CMD: 8 MASTER
+ SG_ left_knee_pitch_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" left_knee_pitch_joint
+ SG_ left_knee_pitch_joint_MIT_V_DES : 23|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" left_knee_pitch_joint
+ SG_ left_knee_pitch_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" left_knee_pitch_joint
+ SG_ left_knee_pitch_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" left_knee_pitch_joint
+ SG_ left_knee_pitch_joint_MIT_T_FF : 51|12@0+ (0.0976800976801,-200) [-200|200] "N.m" left_knee_pitch_joint
+
+BO_ 271 left_knee_pitch_joint_POS_VEL: 8 MASTER
+ SG_ left_knee_pitch_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" left_knee_pitch_joint
+ SG_ left_knee_pitch_joint_PV_V_DES : 32|32@1- (1,0) [-20|20] "rad/s" left_knee_pitch_joint
+
+BO_ 527 left_knee_pitch_joint_VEL: 8 MASTER
+ SG_ left_knee_pitch_joint_VEL_V_DES : 0|32@1- (1,0) [-20|20] "rad/s" left_knee_pitch_joint
+
+BO_ 1039 left_knee_pitch_joint_FB: 8 left_knee_pitch_joint
+ SG_ left_knee_pitch_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_knee_pitch_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_knee_pitch_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ left_knee_pitch_joint_FB_VEL : 31|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" MASTER
+ SG_ left_knee_pitch_joint_FB_TORQUE : 35|12@0+ (0.0976800976801,-200) [-200|200] "N.m" MASTER
+ SG_ left_knee_pitch_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ left_knee_pitch_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 16 left_ankle_pitch_joint_MIT_CMD: 8 MASTER
+ SG_ left_ankle_pitch_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" left_ankle_pitch_joint
+ SG_ left_ankle_pitch_joint_MIT_V_DES : 23|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" left_ankle_pitch_joint
+ SG_ left_ankle_pitch_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" left_ankle_pitch_joint
+ SG_ left_ankle_pitch_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" left_ankle_pitch_joint
+ SG_ left_ankle_pitch_joint_MIT_T_FF : 51|12@0+ (0.0976800976801,-200) [-200|200] "N.m" left_ankle_pitch_joint
+
+BO_ 272 left_ankle_pitch_joint_POS_VEL: 8 MASTER
+ SG_ left_ankle_pitch_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" left_ankle_pitch_joint
+ SG_ left_ankle_pitch_joint_PV_V_DES : 32|32@1- (1,0) [-20|20] "rad/s" left_ankle_pitch_joint
+
+BO_ 528 left_ankle_pitch_joint_VEL: 8 MASTER
+ SG_ left_ankle_pitch_joint_VEL_V_DES : 0|32@1- (1,0) [-20|20] "rad/s" left_ankle_pitch_joint
+
+BO_ 1040 left_ankle_pitch_joint_FB: 8 left_ankle_pitch_joint
+ SG_ left_ankle_pitch_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_ankle_pitch_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_ankle_pitch_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ left_ankle_pitch_joint_FB_VEL : 31|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" MASTER
+ SG_ left_ankle_pitch_joint_FB_TORQUE : 35|12@0+ (0.0976800976801,-200) [-200|200] "N.m" MASTER
+ SG_ left_ankle_pitch_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ left_ankle_pitch_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 17 left_ankle_roll_joint_MIT_CMD: 8 MASTER
+ SG_ left_ankle_roll_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" left_ankle_roll_joint
+ SG_ left_ankle_roll_joint_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" left_ankle_roll_joint
+ SG_ left_ankle_roll_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" left_ankle_roll_joint
+ SG_ left_ankle_roll_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" left_ankle_roll_joint
+ SG_ left_ankle_roll_joint_MIT_T_FF : 51|12@0+ (0.00976800976801,-20) [-20|20] "N.m" left_ankle_roll_joint
+
+BO_ 273 left_ankle_roll_joint_POS_VEL: 8 MASTER
+ SG_ left_ankle_roll_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" left_ankle_roll_joint
+ SG_ left_ankle_roll_joint_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" left_ankle_roll_joint
+
+BO_ 529 left_ankle_roll_joint_VEL: 8 MASTER
+ SG_ left_ankle_roll_joint_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" left_ankle_roll_joint
+
+BO_ 1041 left_ankle_roll_joint_FB: 8 left_ankle_roll_joint
+ SG_ left_ankle_roll_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_ankle_roll_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ left_ankle_roll_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ left_ankle_roll_joint_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
+ SG_ left_ankle_roll_joint_FB_TORQUE : 35|12@0+ (0.00976800976801,-20) [-20|20] "N.m" MASTER
+ SG_ left_ankle_roll_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ left_ankle_roll_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 18 right_hip_pitch_joint_MIT_CMD: 8 MASTER
+ SG_ right_hip_pitch_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" right_hip_pitch_joint
+ SG_ right_hip_pitch_joint_MIT_V_DES : 23|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" right_hip_pitch_joint
+ SG_ right_hip_pitch_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" right_hip_pitch_joint
+ SG_ right_hip_pitch_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" right_hip_pitch_joint
+ SG_ right_hip_pitch_joint_MIT_T_FF : 51|12@0+ (0.0976800976801,-200) [-200|200] "N.m" right_hip_pitch_joint
+
+BO_ 274 right_hip_pitch_joint_POS_VEL: 8 MASTER
+ SG_ right_hip_pitch_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" right_hip_pitch_joint
+ SG_ right_hip_pitch_joint_PV_V_DES : 32|32@1- (1,0) [-20|20] "rad/s" right_hip_pitch_joint
+
+BO_ 530 right_hip_pitch_joint_VEL: 8 MASTER
+ SG_ right_hip_pitch_joint_VEL_V_DES : 0|32@1- (1,0) [-20|20] "rad/s" right_hip_pitch_joint
+
+BO_ 1042 right_hip_pitch_joint_FB: 8 right_hip_pitch_joint
+ SG_ right_hip_pitch_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_hip_pitch_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_hip_pitch_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ right_hip_pitch_joint_FB_VEL : 31|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" MASTER
+ SG_ right_hip_pitch_joint_FB_TORQUE : 35|12@0+ (0.0976800976801,-200) [-200|200] "N.m" MASTER
+ SG_ right_hip_pitch_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ right_hip_pitch_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 19 right_hip_roll_joint_MIT_CMD: 8 MASTER
+ SG_ right_hip_roll_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" right_hip_roll_joint
+ SG_ right_hip_roll_joint_MIT_V_DES : 23|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" right_hip_roll_joint
+ SG_ right_hip_roll_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" right_hip_roll_joint
+ SG_ right_hip_roll_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" right_hip_roll_joint
+ SG_ right_hip_roll_joint_MIT_T_FF : 51|12@0+ (0.0976800976801,-200) [-200|200] "N.m" right_hip_roll_joint
+
+BO_ 275 right_hip_roll_joint_POS_VEL: 8 MASTER
+ SG_ right_hip_roll_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" right_hip_roll_joint
+ SG_ right_hip_roll_joint_PV_V_DES : 32|32@1- (1,0) [-20|20] "rad/s" right_hip_roll_joint
+
+BO_ 531 right_hip_roll_joint_VEL: 8 MASTER
+ SG_ right_hip_roll_joint_VEL_V_DES : 0|32@1- (1,0) [-20|20] "rad/s" right_hip_roll_joint
+
+BO_ 1043 right_hip_roll_joint_FB: 8 right_hip_roll_joint
+ SG_ right_hip_roll_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_hip_roll_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_hip_roll_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ right_hip_roll_joint_FB_VEL : 31|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" MASTER
+ SG_ right_hip_roll_joint_FB_TORQUE : 35|12@0+ (0.0976800976801,-200) [-200|200] "N.m" MASTER
+ SG_ right_hip_roll_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ right_hip_roll_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 20 right_hip_yaw_joint_MIT_CMD: 8 MASTER
+ SG_ right_hip_yaw_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" right_hip_yaw_joint
+ SG_ right_hip_yaw_joint_MIT_V_DES : 23|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" right_hip_yaw_joint
+ SG_ right_hip_yaw_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" right_hip_yaw_joint
+ SG_ right_hip_yaw_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" right_hip_yaw_joint
+ SG_ right_hip_yaw_joint_MIT_T_FF : 51|12@0+ (0.0976800976801,-200) [-200|200] "N.m" right_hip_yaw_joint
+
+BO_ 276 right_hip_yaw_joint_POS_VEL: 8 MASTER
+ SG_ right_hip_yaw_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" right_hip_yaw_joint
+ SG_ right_hip_yaw_joint_PV_V_DES : 32|32@1- (1,0) [-20|20] "rad/s" right_hip_yaw_joint
+
+BO_ 532 right_hip_yaw_joint_VEL: 8 MASTER
+ SG_ right_hip_yaw_joint_VEL_V_DES : 0|32@1- (1,0) [-20|20] "rad/s" right_hip_yaw_joint
+
+BO_ 1044 right_hip_yaw_joint_FB: 8 right_hip_yaw_joint
+ SG_ right_hip_yaw_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_hip_yaw_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_hip_yaw_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ right_hip_yaw_joint_FB_VEL : 31|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" MASTER
+ SG_ right_hip_yaw_joint_FB_TORQUE : 35|12@0+ (0.0976800976801,-200) [-200|200] "N.m" MASTER
+ SG_ right_hip_yaw_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ right_hip_yaw_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 21 right_knee_pitch_joint_MIT_CMD: 8 MASTER
+ SG_ right_knee_pitch_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" right_knee_pitch_joint
+ SG_ right_knee_pitch_joint_MIT_V_DES : 23|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" right_knee_pitch_joint
+ SG_ right_knee_pitch_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" right_knee_pitch_joint
+ SG_ right_knee_pitch_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" right_knee_pitch_joint
+ SG_ right_knee_pitch_joint_MIT_T_FF : 51|12@0+ (0.0976800976801,-200) [-200|200] "N.m" right_knee_pitch_joint
+
+BO_ 277 right_knee_pitch_joint_POS_VEL: 8 MASTER
+ SG_ right_knee_pitch_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" right_knee_pitch_joint
+ SG_ right_knee_pitch_joint_PV_V_DES : 32|32@1- (1,0) [-20|20] "rad/s" right_knee_pitch_joint
+
+BO_ 533 right_knee_pitch_joint_VEL: 8 MASTER
+ SG_ right_knee_pitch_joint_VEL_V_DES : 0|32@1- (1,0) [-20|20] "rad/s" right_knee_pitch_joint
+
+BO_ 1045 right_knee_pitch_joint_FB: 8 right_knee_pitch_joint
+ SG_ right_knee_pitch_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_knee_pitch_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_knee_pitch_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ right_knee_pitch_joint_FB_VEL : 31|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" MASTER
+ SG_ right_knee_pitch_joint_FB_TORQUE : 35|12@0+ (0.0976800976801,-200) [-200|200] "N.m" MASTER
+ SG_ right_knee_pitch_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ right_knee_pitch_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 22 right_ankle_pitch_joint_MIT_CMD: 8 MASTER
+ SG_ right_ankle_pitch_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" right_ankle_pitch_joint
+ SG_ right_ankle_pitch_joint_MIT_V_DES : 23|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" right_ankle_pitch_joint
+ SG_ right_ankle_pitch_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" right_ankle_pitch_joint
+ SG_ right_ankle_pitch_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" right_ankle_pitch_joint
+ SG_ right_ankle_pitch_joint_MIT_T_FF : 51|12@0+ (0.0976800976801,-200) [-200|200] "N.m" right_ankle_pitch_joint
+
+BO_ 278 right_ankle_pitch_joint_POS_VEL: 8 MASTER
+ SG_ right_ankle_pitch_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" right_ankle_pitch_joint
+ SG_ right_ankle_pitch_joint_PV_V_DES : 32|32@1- (1,0) [-20|20] "rad/s" right_ankle_pitch_joint
+
+BO_ 534 right_ankle_pitch_joint_VEL: 8 MASTER
+ SG_ right_ankle_pitch_joint_VEL_V_DES : 0|32@1- (1,0) [-20|20] "rad/s" right_ankle_pitch_joint
+
+BO_ 1046 right_ankle_pitch_joint_FB: 8 right_ankle_pitch_joint
+ SG_ right_ankle_pitch_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_ankle_pitch_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_ankle_pitch_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ right_ankle_pitch_joint_FB_VEL : 31|12@0+ (0.00976800976801,-20) [-20|20] "rad/s" MASTER
+ SG_ right_ankle_pitch_joint_FB_TORQUE : 35|12@0+ (0.0976800976801,-200) [-200|200] "N.m" MASTER
+ SG_ right_ankle_pitch_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ right_ankle_pitch_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+BO_ 23 right_ankle_roll_joint_MIT_CMD: 8 MASTER
+ SG_ right_ankle_roll_joint_MIT_P_DES : 7|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" right_ankle_roll_joint
+ SG_ right_ankle_roll_joint_MIT_V_DES : 23|12@0+ (0.021978021978,-45) [-45|45] "rad/s" right_ankle_roll_joint
+ SG_ right_ankle_roll_joint_MIT_KP : 27|12@0+ (0.1221001221,0) [0|500] "" right_ankle_roll_joint
+ SG_ right_ankle_roll_joint_MIT_KD : 47|12@0+ (0.001221001221,0) [0|5] "" right_ankle_roll_joint
+ SG_ right_ankle_roll_joint_MIT_T_FF : 51|12@0+ (0.00976800976801,-20) [-20|20] "N.m" right_ankle_roll_joint
+
+BO_ 279 right_ankle_roll_joint_POS_VEL: 8 MASTER
+ SG_ right_ankle_roll_joint_PV_P_DES : 0|32@1- (1,0) [-12.5|12.5] "rad" right_ankle_roll_joint
+ SG_ right_ankle_roll_joint_PV_V_DES : 32|32@1- (1,0) [-45|45] "rad/s" right_ankle_roll_joint
+
+BO_ 535 right_ankle_roll_joint_VEL: 8 MASTER
+ SG_ right_ankle_roll_joint_VEL_V_DES : 0|32@1- (1,0) [-45|45] "rad/s" right_ankle_roll_joint
+
+BO_ 1047 right_ankle_roll_joint_FB: 8 right_ankle_roll_joint
+ SG_ right_ankle_roll_joint_FB_STATUS : 7|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_ankle_roll_joint_FB_ID : 3|4@0+ (1,0) [0|15] "" MASTER
+ SG_ right_ankle_roll_joint_FB_POS : 15|16@0+ (0.000381475547417,-12.5) [-12.5|12.5] "rad" MASTER
+ SG_ right_ankle_roll_joint_FB_VEL : 31|12@0+ (0.021978021978,-45) [-45|45] "rad/s" MASTER
+ SG_ right_ankle_roll_joint_FB_TORQUE : 35|12@0+ (0.00976800976801,-20) [-20|20] "N.m" MASTER
+ SG_ right_ankle_roll_joint_FB_T_MOS : 55|8@0+ (1,0) [0|255] "degC" MASTER
+ SG_ right_ankle_roll_joint_FB_T_ROTOR : 63|8@0+ (1,0) [0|255] "degC" MASTER
+
+CM_ BO_ 1 "DM4310 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1025 "DM4310 feedback, MST_ID 0x401.";
+CM_ BO_ 2 "DM4310 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1026 "DM4310 feedback, MST_ID 0x402.";
+CM_ BO_ 3 "DM8006 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1027 "DM8006 feedback, MST_ID 0x403.";
+CM_ BO_ 4 "DM8006 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1028 "DM8006 feedback, MST_ID 0x404.";
+CM_ BO_ 5 "DM8006 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1029 "DM8006 feedback, MST_ID 0x405.";
+CM_ BO_ 6 "DM8006 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1030 "DM8006 feedback, MST_ID 0x406.";
+CM_ BO_ 7 "DM8006 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1031 "DM8006 feedback, MST_ID 0x407.";
+CM_ BO_ 8 "DM8006 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1032 "DM8006 feedback, MST_ID 0x408.";
+CM_ BO_ 9 "DM8006 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1033 "DM8006 feedback, MST_ID 0x409.";
+CM_ BO_ 10 "DM8006 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1034 "DM8006 feedback, MST_ID 0x40A.";
+CM_ BO_ 11 "DM10010 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1035 "DM10010 feedback, MST_ID 0x40B.";
+CM_ BO_ 12 "DM10010 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1036 "DM10010 feedback, MST_ID 0x40C.";
+CM_ BO_ 13 "DM10010 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1037 "DM10010 feedback, MST_ID 0x40D.";
+CM_ BO_ 14 "DM10010 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1038 "DM10010 feedback, MST_ID 0x40E.";
+CM_ BO_ 15 "DM10010 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1039 "DM10010 feedback, MST_ID 0x40F.";
+CM_ BO_ 16 "DM10010 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1040 "DM10010 feedback, MST_ID 0x410.";
+CM_ BO_ 17 "DM6006 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1041 "DM6006 feedback, MST_ID 0x411.";
+CM_ BO_ 18 "DM10010 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1042 "DM10010 feedback, MST_ID 0x412.";
+CM_ BO_ 19 "DM10010 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1043 "DM10010 feedback, MST_ID 0x413.";
+CM_ BO_ 20 "DM10010 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1044 "DM10010 feedback, MST_ID 0x414.";
+CM_ BO_ 21 "DM10010 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1045 "DM10010 feedback, MST_ID 0x415.";
+CM_ BO_ 22 "DM10010 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1046 "DM10010 feedback, MST_ID 0x416.";
+CM_ BO_ 23 "DM6006 MIT command. Same ID carries system cmds FF..FF FC/FD/FE/FB (enable/disable/zero/clear).";
+CM_ BO_ 1047 "DM6006 feedback, MST_ID 0x417.";
 
 BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
 
@@ -120,34 +595,186 @@ BA_DEF_DEF_ "GenMsgCycleTime" 0;
 BA_ "GenMsgCycleTime" BO_ 1 5;
 BA_ "GenMsgCycleTime" BO_ 257 0;
 BA_ "GenMsgCycleTime" BO_ 513 0;
-BA_ "GenMsgCycleTime" BO_ 17 5;
+BA_ "GenMsgCycleTime" BO_ 1025 5;
 BA_ "GenMsgCycleTime" BO_ 2 5;
 BA_ "GenMsgCycleTime" BO_ 258 0;
 BA_ "GenMsgCycleTime" BO_ 514 0;
-BA_ "GenMsgCycleTime" BO_ 18 5;
+BA_ "GenMsgCycleTime" BO_ 1026 5;
 BA_ "GenMsgCycleTime" BO_ 3 5;
 BA_ "GenMsgCycleTime" BO_ 259 0;
 BA_ "GenMsgCycleTime" BO_ 515 0;
-BA_ "GenMsgCycleTime" BO_ 19 5;
+BA_ "GenMsgCycleTime" BO_ 1027 5;
 BA_ "GenMsgCycleTime" BO_ 4 5;
 BA_ "GenMsgCycleTime" BO_ 260 0;
 BA_ "GenMsgCycleTime" BO_ 516 0;
+BA_ "GenMsgCycleTime" BO_ 1028 5;
+BA_ "GenMsgCycleTime" BO_ 5 5;
+BA_ "GenMsgCycleTime" BO_ 261 0;
+BA_ "GenMsgCycleTime" BO_ 517 0;
+BA_ "GenMsgCycleTime" BO_ 1029 5;
+BA_ "GenMsgCycleTime" BO_ 6 5;
+BA_ "GenMsgCycleTime" BO_ 262 0;
+BA_ "GenMsgCycleTime" BO_ 518 0;
+BA_ "GenMsgCycleTime" BO_ 1030 5;
+BA_ "GenMsgCycleTime" BO_ 7 5;
+BA_ "GenMsgCycleTime" BO_ 263 0;
+BA_ "GenMsgCycleTime" BO_ 519 0;
+BA_ "GenMsgCycleTime" BO_ 1031 5;
+BA_ "GenMsgCycleTime" BO_ 8 5;
+BA_ "GenMsgCycleTime" BO_ 264 0;
+BA_ "GenMsgCycleTime" BO_ 520 0;
+BA_ "GenMsgCycleTime" BO_ 1032 5;
+BA_ "GenMsgCycleTime" BO_ 9 5;
+BA_ "GenMsgCycleTime" BO_ 265 0;
+BA_ "GenMsgCycleTime" BO_ 521 0;
+BA_ "GenMsgCycleTime" BO_ 1033 5;
+BA_ "GenMsgCycleTime" BO_ 10 5;
+BA_ "GenMsgCycleTime" BO_ 266 0;
+BA_ "GenMsgCycleTime" BO_ 522 0;
+BA_ "GenMsgCycleTime" BO_ 1034 5;
+BA_ "GenMsgCycleTime" BO_ 11 5;
+BA_ "GenMsgCycleTime" BO_ 267 0;
+BA_ "GenMsgCycleTime" BO_ 523 0;
+BA_ "GenMsgCycleTime" BO_ 1035 5;
+BA_ "GenMsgCycleTime" BO_ 12 5;
+BA_ "GenMsgCycleTime" BO_ 268 0;
+BA_ "GenMsgCycleTime" BO_ 524 0;
+BA_ "GenMsgCycleTime" BO_ 1036 5;
+BA_ "GenMsgCycleTime" BO_ 13 5;
+BA_ "GenMsgCycleTime" BO_ 269 0;
+BA_ "GenMsgCycleTime" BO_ 525 0;
+BA_ "GenMsgCycleTime" BO_ 1037 5;
+BA_ "GenMsgCycleTime" BO_ 14 5;
+BA_ "GenMsgCycleTime" BO_ 270 0;
+BA_ "GenMsgCycleTime" BO_ 526 0;
+BA_ "GenMsgCycleTime" BO_ 1038 5;
+BA_ "GenMsgCycleTime" BO_ 15 5;
+BA_ "GenMsgCycleTime" BO_ 271 0;
+BA_ "GenMsgCycleTime" BO_ 527 0;
+BA_ "GenMsgCycleTime" BO_ 1039 5;
+BA_ "GenMsgCycleTime" BO_ 16 5;
+BA_ "GenMsgCycleTime" BO_ 272 0;
+BA_ "GenMsgCycleTime" BO_ 528 0;
+BA_ "GenMsgCycleTime" BO_ 1040 5;
+BA_ "GenMsgCycleTime" BO_ 17 5;
+BA_ "GenMsgCycleTime" BO_ 273 0;
+BA_ "GenMsgCycleTime" BO_ 529 0;
+BA_ "GenMsgCycleTime" BO_ 1041 5;
+BA_ "GenMsgCycleTime" BO_ 18 5;
+BA_ "GenMsgCycleTime" BO_ 274 0;
+BA_ "GenMsgCycleTime" BO_ 530 0;
+BA_ "GenMsgCycleTime" BO_ 1042 5;
+BA_ "GenMsgCycleTime" BO_ 19 5;
+BA_ "GenMsgCycleTime" BO_ 275 0;
+BA_ "GenMsgCycleTime" BO_ 531 0;
+BA_ "GenMsgCycleTime" BO_ 1043 5;
 BA_ "GenMsgCycleTime" BO_ 20 5;
+BA_ "GenMsgCycleTime" BO_ 276 0;
+BA_ "GenMsgCycleTime" BO_ 532 0;
+BA_ "GenMsgCycleTime" BO_ 1044 5;
+BA_ "GenMsgCycleTime" BO_ 21 5;
+BA_ "GenMsgCycleTime" BO_ 277 0;
+BA_ "GenMsgCycleTime" BO_ 533 0;
+BA_ "GenMsgCycleTime" BO_ 1045 5;
+BA_ "GenMsgCycleTime" BO_ 22 5;
+BA_ "GenMsgCycleTime" BO_ 278 0;
+BA_ "GenMsgCycleTime" BO_ 534 0;
+BA_ "GenMsgCycleTime" BO_ 1046 5;
+BA_ "GenMsgCycleTime" BO_ 23 5;
+BA_ "GenMsgCycleTime" BO_ 279 0;
+BA_ "GenMsgCycleTime" BO_ 535 0;
+BA_ "GenMsgCycleTime" BO_ 1047 5;
 
-VAL_ 17 HIP_PITCH_L_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
-VAL_ 18 KNEE_L_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
-VAL_ 19 ANKLE_L_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
-VAL_ 20 SHOULDER_L_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1025 aahead_yaw_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1026 aahead_pitch_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1027 left_shoulder_pitch_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1028 left_shoulder_roll_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1029 left_elbow_pitch_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1030 left_elbow_yaw_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1031 right_shoulder_pitch_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1032 right_shoulder_roll_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1033 right_elbow_pitch_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1034 right_elbow_yaw_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1035 waist_yaw_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1036 left_hip_pitch_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1037 left_hip_roll_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1038 left_hip_yaw_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1039 left_knee_pitch_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1040 left_ankle_pitch_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1041 left_ankle_roll_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1042 right_hip_pitch_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1043 right_hip_roll_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1044 right_hip_yaw_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1045 right_knee_pitch_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1046 right_ankle_pitch_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
+VAL_ 1047 right_ankle_roll_joint_FB_STATUS 0 "DISABLED" 1 "ENABLED" 8 "OVER_VOLTAGE" 9 "UNDER_VOLTAGE" 10 "OVER_CURRENT" 11 "MOS_OVER_TEMP" 12 "ROTOR_OVER_TEMP" 13 "LOST_COMM" 14 "OVERLOAD" ;
 
-SIG_VALTYPE_ 257 HIP_PITCH_L_PV_P_DES : 1;
-SIG_VALTYPE_ 257 HIP_PITCH_L_PV_V_DES : 1;
-SIG_VALTYPE_ 513 HIP_PITCH_L_VEL_V_DES : 1;
-SIG_VALTYPE_ 258 KNEE_L_PV_P_DES : 1;
-SIG_VALTYPE_ 258 KNEE_L_PV_V_DES : 1;
-SIG_VALTYPE_ 514 KNEE_L_VEL_V_DES : 1;
-SIG_VALTYPE_ 259 ANKLE_L_PV_P_DES : 1;
-SIG_VALTYPE_ 259 ANKLE_L_PV_V_DES : 1;
-SIG_VALTYPE_ 515 ANKLE_L_VEL_V_DES : 1;
-SIG_VALTYPE_ 260 SHOULDER_L_PV_P_DES : 1;
-SIG_VALTYPE_ 260 SHOULDER_L_PV_V_DES : 1;
-SIG_VALTYPE_ 516 SHOULDER_L_VEL_V_DES : 1;
+SIG_VALTYPE_ 257 aahead_yaw_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 257 aahead_yaw_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 513 aahead_yaw_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 258 aahead_pitch_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 258 aahead_pitch_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 514 aahead_pitch_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 259 left_shoulder_pitch_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 259 left_shoulder_pitch_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 515 left_shoulder_pitch_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 260 left_shoulder_roll_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 260 left_shoulder_roll_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 516 left_shoulder_roll_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 261 left_elbow_pitch_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 261 left_elbow_pitch_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 517 left_elbow_pitch_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 262 left_elbow_yaw_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 262 left_elbow_yaw_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 518 left_elbow_yaw_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 263 right_shoulder_pitch_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 263 right_shoulder_pitch_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 519 right_shoulder_pitch_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 264 right_shoulder_roll_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 264 right_shoulder_roll_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 520 right_shoulder_roll_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 265 right_elbow_pitch_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 265 right_elbow_pitch_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 521 right_elbow_pitch_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 266 right_elbow_yaw_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 266 right_elbow_yaw_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 522 right_elbow_yaw_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 267 waist_yaw_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 267 waist_yaw_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 523 waist_yaw_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 268 left_hip_pitch_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 268 left_hip_pitch_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 524 left_hip_pitch_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 269 left_hip_roll_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 269 left_hip_roll_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 525 left_hip_roll_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 270 left_hip_yaw_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 270 left_hip_yaw_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 526 left_hip_yaw_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 271 left_knee_pitch_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 271 left_knee_pitch_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 527 left_knee_pitch_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 272 left_ankle_pitch_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 272 left_ankle_pitch_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 528 left_ankle_pitch_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 273 left_ankle_roll_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 273 left_ankle_roll_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 529 left_ankle_roll_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 274 right_hip_pitch_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 274 right_hip_pitch_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 530 right_hip_pitch_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 275 right_hip_roll_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 275 right_hip_roll_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 531 right_hip_roll_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 276 right_hip_yaw_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 276 right_hip_yaw_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 532 right_hip_yaw_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 277 right_knee_pitch_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 277 right_knee_pitch_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 533 right_knee_pitch_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 278 right_ankle_pitch_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 278 right_ankle_pitch_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 534 right_ankle_pitch_joint_VEL_V_DES : 1;
+SIG_VALTYPE_ 279 right_ankle_roll_joint_PV_P_DES : 1;
+SIG_VALTYPE_ 279 right_ankle_roll_joint_PV_V_DES : 1;
+SIG_VALTYPE_ 535 right_ankle_roll_joint_VEL_V_DES : 1;

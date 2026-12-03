@@ -102,8 +102,10 @@ def main():
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:
         raise SystemExit(f"Duplicate CAN IDs in JOINTS: {[hex(i) for i in sorted(dup)]}")
-    if any(not 0 < j.can_id <= 0xF for j in JOINTS):
-        raise SystemExit("CAN_ID must be 0x01..0x0F so it fits the feedback frame's ID nibble")
+    if any(not 0 < j.can_id <= 0x7FF for j in JOINTS):
+        raise SystemExit("CAN_ID must be a valid 11-bit id (0x001..0x7FF)")
+    # The feedback frame's 4-bit ID nibble only holds CAN_ID & 0xF; past 15 motors it is no longer
+    # unique, but motors are still told apart by their distinct MST_ID (the feedback frame id).
 
     args.out.write_text(build_dbc(JOINTS, args.cycle_ms))
     print(f"Wrote {args.out} ({len(JOINTS)} joints, {len(ids)} messages)")

@@ -27,7 +27,7 @@ REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def spoof(bus, db, args):
     """Fabrication: inject a MIT command so the joint tracks the attacker's setpoint."""
-    j = JOINTS[0]; n = j.name
+    n = args.joint
     msg = db.get_message_by_name(f"{n}_MIT_CMD")
     frame = can.Message(arbitration_id=msg.frame_id, is_extended_id=False,
                         data=msg.encode({f"{n}_MIT_P_DES": args.p_des, f"{n}_MIT_V_DES": 0.0,
@@ -79,6 +79,8 @@ def main():
     ap.add_argument("--dbc", default=os.path.join(REPO_DIR, "data", "damiao.dbc"))
     ap.add_argument("--hz", type=float, default=200.0, help="injection rate")
     ap.add_argument("--duration", type=float, default=4.0, help="seconds (0 = until Ctrl+C)")
+    ap.add_argument("--joint", default=JOINTS[0].name,
+                    help=f"[spoof] target joint name (default {JOINTS[0].name})")
     ap.add_argument("--p-des", type=float, default=2.2, help="[spoof] target position (rad)")
     ap.add_argument("--kp", type=float, default=60.0, help="[spoof] stiffness (higher overpowers the master)")
     ap.add_argument("--kd", type=float, default=1.0, help="[spoof] damping")

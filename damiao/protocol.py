@@ -97,13 +97,46 @@ class Joint:
         return MODEL_LIMITS[self.model]
 
 
-# Placeholder joint map. EDIT THIS to match the humanoid (model + IDs per joint),
-# then regenerate the DBC:  python3 -m damiao.generate_dbc
+# Booster T1 joint map (23 actuated joints), names matching models/T1_23dof.xml actuators so the
+# MuJoCo bridge maps each one by name. CAN_IDs are 0x01..0x17; feedback (MST_ID) is spaced to a
+# 0x400 base so the ids never collide with MIT (CAN_ID) / POS_VEL (0x100+) / VEL (0x200+).
+#
+# PLACEHOLDERS, pending the team's real Damiao specs:
+#   - `model` per joint is the smallest catalog DM whose TMAX covers the T1 MJCF forcerange
+#     (N.m): head ±7, arms ±38.3, waist/hips ±68-98.8, knees ±130.5, ankle_pitch ±73.1,
+#     ankle_roll ±17.2. This sets the DBC pos/vel/torque scaling — swap for the real motors
+#     (and their DMTool PMAX/VMAX/TMAX) when known, then regenerate the DBC.
+#   - CAN_ID / MST_ID are sequential, not the real bus addresses.
+# Regenerate after editing:  python3 -m damiao.generate_dbc
+_FB_BASE = 0x400
+
+def _t1_joint(name, model, idx):
+    return Joint(name, model, idx, _FB_BASE + idx)
+
 JOINTS = [
-    Joint("HIP_PITCH_L",  "DM8009", 0x01, 0x11),
-    Joint("KNEE_L",       "DM8009", 0x02, 0x12),
-    Joint("ANKLE_L",      "DM4340", 0x03, 0x13),
-    Joint("SHOULDER_L",   "DM4310", 0x04, 0x14),
+    _t1_joint("aahead_yaw_joint",          "DM4310",  0x01),
+    _t1_joint("aahead_pitch_joint",        "DM4310",  0x02),
+    _t1_joint("left_shoulder_pitch_joint", "DM8006",  0x03),
+    _t1_joint("left_shoulder_roll_joint",  "DM8006",  0x04),
+    _t1_joint("left_elbow_pitch_joint",    "DM8006",  0x05),
+    _t1_joint("left_elbow_yaw_joint",      "DM8006",  0x06),
+    _t1_joint("right_shoulder_pitch_joint","DM8006",  0x07),
+    _t1_joint("right_shoulder_roll_joint", "DM8006",  0x08),
+    _t1_joint("right_elbow_pitch_joint",   "DM8006",  0x09),
+    _t1_joint("right_elbow_yaw_joint",     "DM8006",  0x0A),
+    _t1_joint("waist_yaw_joint",           "DM10010", 0x0B),
+    _t1_joint("left_hip_pitch_joint",      "DM10010", 0x0C),
+    _t1_joint("left_hip_roll_joint",       "DM10010", 0x0D),
+    _t1_joint("left_hip_yaw_joint",        "DM10010", 0x0E),
+    _t1_joint("left_knee_pitch_joint",     "DM10010", 0x0F),
+    _t1_joint("left_ankle_pitch_joint",    "DM10010", 0x10),
+    _t1_joint("left_ankle_roll_joint",     "DM6006",  0x11),
+    _t1_joint("right_hip_pitch_joint",     "DM10010", 0x12),
+    _t1_joint("right_hip_roll_joint",      "DM10010", 0x13),
+    _t1_joint("right_hip_yaw_joint",       "DM10010", 0x14),
+    _t1_joint("right_knee_pitch_joint",    "DM10010", 0x15),
+    _t1_joint("right_ankle_pitch_joint",   "DM10010", 0x16),
+    _t1_joint("right_ankle_roll_joint",    "DM6006",  0x17),
 ]
 
 
