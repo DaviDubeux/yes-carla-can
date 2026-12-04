@@ -133,3 +133,56 @@ def test_freebase_multijoint_mapping_and_isolated_spoof(tmp_path):
         f"left {l0}->{lmoved}, right {r0}->{rmoved}")
     attacker.shutdown()
     b.bus.shutdown()
+
+
+def _mit_frame(db, name, p_des, kp=80.0, kd=2.0):
+    m = db.get_message_by_name(f"{name}_MIT_CMD")
+    return can.Message(arbitration_id=m.frame_id, is_extended_id=False,
+                       data=m.encode({f"{name}_MIT_P_DES": p_des, f"{name}_MIT_V_DES": 0.0,
+                                      f"{name}_MIT_KP": kp, f"{name}_MIT_KD": kd, f"{name}_MIT_T_FF": 0.0}))
+
+
+def test_dos_flood_starves_control_and_joint_goes_limp():
+    """The DoS story: a 0x000 flood above bus capacity wins arbitration, starves the operator's
+    command frames, and the comms watchdog faults the joint to safe-torque-off."""
+    from mujoco_can_bridge import MujocoCanBridge
+    bus = can.Bus(interface="virtual", channel="dos", receive_own_messages=True)
+    b = MujocoCanBridge(MODEL, DBC, bus=bus, rate=200.0, cmd_timeout=0.05, bus_model=True)
+    n = b.joint.name
+    flood = can.Message(arbitration_id=0x000, data=bytes(8), is_extended_id=False)
+
+    # phase 1 — operator alone: the joint tracks the commanded setpoint, not starved.
+    for _ in range(300):
+        bus.send(_mit_frame(b.db, n, 1.0))
+        b.tick()
+    assert float(b.data.qpos[0]) > 0.5, "joint should track the operator setpoint with no flood"
+    assert not b.bindings[0].starved
+
+    # phase 2 — operator keeps commanding, attacker floods id 0x000 well above the per-tick budget.
+    for _ in range(300):
+        bus.send(_mit_frame(b.db, n, 1.0))
+        for _ in range(100):                       # 100 junk frames/tick >> rx_capacity (~39 @ 1Mbit/200Hz)
+            bus.send(flood)
+        b.tick()
+    assert b.rx_capacity < 100, "test assumes the flood exceeds the modeled bus capacity"
+    assert b.bindings[0].starved, "the flood should starve the joint past the comms watchdog"
+    assert float(b.data.ctrl[0]) == 0.0, "a starved joint must be at safe-torque-off (limp)"
+    bus.shutdown()
+
+
+def test_bus_model_off_lets_control_survive_a_flood():
+    """Control case: with the bitrate/arbitration model disabled, the plant processes every frame,
+    so the same flood does NOT starve control — proving the model is what makes DoS bite."""
+    from mujoco_can_bridge import MujocoCanBridge
+    bus = can.Bus(interface="virtual", channel="dos_off", receive_own_messages=True)
+    b = MujocoCanBridge(MODEL, DBC, bus=bus, rate=200.0, cmd_timeout=0.05, bus_model=False)
+    n = b.joint.name
+    flood = can.Message(arbitration_id=0x000, data=bytes(8), is_extended_id=False)
+    for _ in range(300):
+        bus.send(_mit_frame(b.db, n, 1.0))
+        for _ in range(100):
+            bus.send(flood)
+        b.tick()
+    assert not b.bindings[0].starved, "without the bus model a flood can't starve the operator"
+    assert float(b.data.qpos[0]) > 0.5, "joint should still track the setpoint when the model is off"
+    bus.shutdown()

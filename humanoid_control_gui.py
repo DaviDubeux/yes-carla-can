@@ -18,6 +18,7 @@ its pose and the IDS sees normal command traffic; only the selected joint's refe
     python3 humanoid_control_gui.py          # reads .can_env for the bus, same as the other scripts
 """
 import os
+import time
 
 import can
 import cantools
@@ -110,7 +111,7 @@ class Controller:
             self.bus.send(can.Message(arbitration_id=msg.frame_id, data=data, is_extended_id=False))
 
 
-def run_gui(rate=100.0):
+def run_gui(ui_rate=60.0, tx_rate=3.0):
     import pygame
 
     W, H = 540, 760
@@ -122,7 +123,13 @@ def run_gui(rate=100.0):
     clock = pygame.time.Clock()
 
     ctrl = Controller()
-    print(f"[operator] bus={ctrl.bus.channel_info}  {len(ctrl.joints)} joints  sending MIT cmds @ {rate:.0f}Hz")
+    # UI runs fast for responsiveness, but we TRANSMIT MIT commands only at tx_rate (per joint),
+    # like yes-carla-can's ~10 Hz control traffic — so the bus isn't saturated by the operator
+    # and a DoS flood can actually starve it. tx_rate<=0 means "send every frame" (old behavior).
+    tx_period = 1.0 / tx_rate if tx_rate > 0 else 0.0
+    next_tx = 0.0
+    print(f"[operator] bus={ctrl.bus.channel_info}  {len(ctrl.joints)} joints  "
+          f"UI {ui_rate:.0f}Hz  MIT cmd TX {tx_rate:.1f}Hz/joint")
 
     def px(name):
         nx, ny = LAYOUT[name]
@@ -160,7 +167,10 @@ def run_gui(rate=100.0):
                 elif e.key == pygame.K_ESCAPE:
                     running = False
 
-        ctrl.send_all()
+        now = time.perf_counter()
+        if now >= next_tx:
+            ctrl.send_all()
+            next_tx = now + tx_period
 
         screen.fill((18, 20, 26))
         for chain in CHAINS:
@@ -186,11 +196,17 @@ def run_gui(rate=100.0):
         screen.blit(font.render(lines[1], True, (220, 224, 230)), (16, 42))
         screen.blit(font.render(lines[2], True, (150, 156, 166)), (16, H - 24))
         pygame.display.flip()
-        clock.tick(rate)
+        clock.tick(ui_rate)
 
     ctrl.bus.shutdown()
     pygame.quit()
 
 
 if __name__ == "__main__":
-    run_gui()
+    import argparse
+    ap = argparse.ArgumentParser(description="Humanoid CAN operator GUI")
+    ap.add_argument("--tx-rate", type=float, default=3.0,
+                    help="MIT command transmit rate per joint, Hz (default 3, CARLA-style; 0 = every frame)")
+    ap.add_argument("--ui-rate", type=float, default=60.0, help="UI refresh rate, Hz")
+    args = ap.parse_args()
+    run_gui(ui_rate=args.ui_rate, tx_rate=args.tx_rate)

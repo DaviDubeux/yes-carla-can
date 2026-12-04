@@ -61,16 +61,36 @@ class _JointBinding:
         self.cmd_msg = db.get_message_by_name(f"{joint.name}_MIT_CMD")
         self.fb_msg = db.get_message_by_name(f"{joint.name}_FB")
         self.last_cmd = {"p_des": 0.0, "v_des": 0.0, "kp": 0.0, "kd": 0.0, "t_ff": 0.0}
+        self.last_cmd_tick = None   # plant tick of the last command (None until first ever received)
+        self.starved = False        # True once the command watchdog has tripped (comms lost)
+
+
+FRAME_BITS = 128  # worst-case bits on the wire for one classic-CAN std frame (8 data bytes + stuffing)
 
 
 class MujocoCanBridge:
-    def __init__(self, model_path, dbc_path, bus=None):
+    def __init__(self, model_path, dbc_path, bus=None, rate=200.0,
+                 bus_bitrate=1_000_000, cmd_timeout=0.6, max_drain=4096, bus_model=True):
         import mujoco  # imported here so the CAN-only tests don't need mujoco installed
 
         self.mujoco = mujoco
         self.model = mujoco.MjModel.from_xml_path(model_path)
         self.data = mujoco.MjData(self.model)
         self.db = cantools.database.load_file(dbc_path)
+
+        # --- bus-contention model (what udp_multicast / vcan lack) ------------------------------
+        # A real CAN bus has a fixed bitrate and priority arbitration: only so many frames fit per
+        # control period, and when more are offered the LOWEST arbitration id wins. So a flood of
+        # id 0x000 fills the whole budget and starves the operator's (higher-id) command frames.
+        # cmd_timeout is the motor's comms watchdog: a joint that goes that long without a fresh
+        # command faults to safe-torque-off (limp) — which is what makes a DoS visibly drop the robot.
+        self.rate = rate
+        self.dt = 1.0 / rate
+        self.bus_model = bus_model
+        self.cmd_timeout = cmd_timeout
+        self.max_drain = max_drain
+        self.rx_capacity = max(1, int(bus_bitrate / FRAME_BITS / rate))  # frames the bus passes per tick
+        self.tick_count = 0
 
         # wire up only the JOINTS that exist as actuators in this model
         self.bindings = []
@@ -93,10 +113,22 @@ class MujocoCanBridge:
 
     # -- RX: bus -> physics -------------------------------------------------
     def _drain_commands(self):
-        while True:
+        # pull the frames that arrived since the last tick (bounded so a flood can't make one tick
+        # take forever — the excess stays queued / overflows, exactly like a real bus backlog).
+        frames = []
+        for _ in range(self.max_drain):
             msg = self.bus.recv(timeout=0)
             if msg is None:
-                return
+                break
+            frames.append(msg)
+        if not frames:
+            return
+        if self.bus_model:
+            # CAN arbitration: lowest id wins the medium; only rx_capacity frames fit this period.
+            # Under a 0x000 flood the budget is all junk and higher-id command frames never get through.
+            frames.sort(key=lambda m: m.arbitration_id)
+            frames = frames[:self.rx_capacity]
+        for msg in frames:
             b = self._by_cmd_id.get(msg.arbitration_id)
             if b is None:
                 continue
@@ -108,21 +140,30 @@ class MujocoCanBridge:
             n = b.name
             b.last_cmd = {"p_des": d[f"{n}_MIT_P_DES"], "v_des": d[f"{n}_MIT_V_DES"],
                           "kp": d[f"{n}_MIT_KP"], "kd": d[f"{n}_MIT_KD"], "t_ff": d[f"{n}_MIT_T_FF"]}
+            b.last_cmd_tick = self.tick_count
 
     def _apply_mit(self):
         for b in self.bindings:
+            # comms watchdog: once a joint has been commanded at least once, going longer than
+            # cmd_timeout without a fresh command faults it to safe-torque-off. A joint never yet
+            # commanded (e.g. before the operator connects) is not "starved", just un-driven.
+            b.starved = (b.last_cmd_tick is not None
+                         and (self.tick_count - b.last_cmd_tick) * self.dt > self.cmd_timeout)
+            if b.starved or not self.enabled:
+                self.data.ctrl[b.act_id] = 0.0
+                continue
             c = b.last_cmd
             q, qd = self.data.qpos[b.qadr], self.data.qvel[b.vadr]
             tau = c["kp"] * (c["p_des"] - q) + c["kd"] * (c["v_des"] - qd) + c["t_ff"]
             tau = max(-b.tmax, min(b.tmax, tau))
-            self.data.ctrl[b.act_id] = tau if self.enabled else 0.0
+            self.data.ctrl[b.act_id] = tau
 
     # -- TX: physics -> bus -------------------------------------------------
     def _send_feedback(self):
         for b in self.bindings:
             n = b.name
             vals = {
-                f"{n}_FB_STATUS": 1 if self.enabled else 0,
+                f"{n}_FB_STATUS": 1 if (self.enabled and not b.starved) else 0,
                 f"{n}_FB_ID": b.joint.can_id & 0xF,
                 f"{n}_FB_POS": self.data.qpos[b.qadr],
                 f"{n}_FB_VEL": self.data.qvel[b.vadr],
@@ -133,6 +174,7 @@ class MujocoCanBridge:
             self.bus.send(can.Message(arbitration_id=b.fb_msg.frame_id, data=data, is_extended_id=False))
 
     def tick(self):
+        self.tick_count += 1
         self._drain_commands()
         self._apply_mit()
         self.mujoco.mj_step(self.model, self.data)
@@ -146,12 +188,23 @@ def main():
     ap.add_argument("--rate", type=float, default=200.0, help="control rate Hz")
     ap.add_argument("--duration", type=float, default=0.0, help="seconds (0 = until Ctrl+C)")
     ap.add_argument("--view", action="store_true", help="open the MuJoCo viewer")
+    ap.add_argument("--bus-bitrate", type=float, default=1_000_000,
+                    help="modeled CAN bitrate (bits/s); sets how many frames fit per tick before arbitration drops the rest")
+    ap.add_argument("--cmd-timeout", type=float, default=0.6,
+                    help="comms watchdog (s): a joint starved this long faults to safe-torque-off (goes limp). "
+                         "Must exceed the operator's command period (0.33s @ 3Hz)")
+    ap.add_argument("--no-bus-model", action="store_true",
+                    help="disable the bitrate/arbitration model (process every frame; a flood then can't starve control)")
     args = ap.parse_args()
 
-    bridge = MujocoCanBridge(args.model, args.dbc)
+    bridge = MujocoCanBridge(args.model, args.dbc, rate=args.rate, bus_bitrate=args.bus_bitrate,
+                             cmd_timeout=args.cmd_timeout, bus_model=not args.no_bus_model)
     dt = 1.0 / args.rate
     print(f"[plant] model={os.path.basename(args.model)}  joints wired={len(bridge.bindings)}/"
           f"{len(JOINTS)}  bus={bridge.bus.channel_info}  rate={args.rate:.0f}Hz  (bus-driven; no master)")
+    print(f"[plant] bus model {'ON' if bridge.bus_model else 'OFF'}: "
+          f"{bridge.rx_capacity} frames/tick @ {args.bus_bitrate/1e6:.2f} Mbit/s, "
+          f"cmd watchdog {args.cmd_timeout*1000:.0f} ms (starved joints go limp)")
 
     viewer = None
     if args.view:

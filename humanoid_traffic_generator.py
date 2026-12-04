@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """
-Synthetic Humanoid (DM) actuator traffic for vcan0.
+Synthetic Humanoid (DM) actuator traffic — a headless, MuJoCo-free stand-in for the robot.
 
-Plays both sides of the bus so attacks / IDS / parsers have realistic data without the robot:
+Plays both sides of the bus so attacks / IDS / parsers have realistic data WITHOUT the simulator:
   - MASTER: sends ENABLE to every joint, then MIT commands tracking a sine trajectory
   - MOTORS: simulated joints (inertia + damping, MIT torque law) that answer every command
             with one feedback frame, like the real drives do; DISABLE is sent on exit.
+
+Use this instead of ./mujoco_up.sh when you want normal background traffic or a labeled dataset
+and don't need the 3D sim. The transport comes from .can_env (udp_multicast on macOS, socketcan on
+Linux), same as every other script, so bring the environment up first.
 
 All MIT / feedback payloads are encoded through the DBC (cantools), so whatever runs on
 the bus is by construction what data/humanoid.dbc describes.
 
 Examples:
-    ./humanoid_vcan_up.sh                                   # create vcan0 (+ vcan1 attacker bridge)
-    python3 humanoid_traffic_generator.py -d 30             # 30 s on vcan0
+    ./mujoco_up.sh   (or ./humanoid_vcan_up.sh on Linux)    # writes .can_env for the shared bus
+    python3 humanoid_traffic_generator.py -d 30             # 30 s of traffic on the shared bus
     python3 humanoid_traffic_generator.py -d 30 --log traffic_logs/humanoid_normal.log
-    python3 humanoid_traffic_generator.py -d 30 --no-bus --log out.log   # no vcan (e.g. macOS): log only
+    python3 humanoid_traffic_generator.py -d 30 --no-bus --log out.log   # offline: write a log only
 """
 import argparse
 import math
@@ -25,6 +29,7 @@ import time
 import can
 import cantools
 
+from can_transport import open_bus
 from humanoid.protocol import JOINTS, SystemCommand, system_cmd_payload
 
 # Per-model plausible MIT gains / trajectory (amplitude rad, freq Hz) and rotor inertia (kg.m^2 at output).
@@ -113,10 +118,14 @@ class Output:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-d", "--duration", type=float, default=0, help="seconds to run (0 = until Ctrl+C)")
-    ap.add_argument("--rate", type=float, default=None, help="control rate Hz (default: from DBC cycle time)")
+    ap.add_argument("--rate", type=float, default=None, help="internal control/integration rate Hz (default: from DBC cycle time)")
+    ap.add_argument("--tx-rate", type=float, default=3.0,
+                    help="bus transmit rate per joint, Hz (default 3, CARLA-style; 0 = every control tick)")
     ap.add_argument("--dbc", default="data/humanoid.dbc")
-    ap.add_argument("--channel", default="vcan0")
-    ap.add_argument("--interface", default="socketcan", help="python-can interface (socketcan, virtual, ...)")
+    ap.add_argument("--channel", default=None, help="override bus channel (default: from .can_env)")
+    ap.add_argument("--interface", default=None,
+                    help="override python-can interface (default: from .can_env — socketcan on Linux, "
+                         "udp_multicast on macOS)")
     ap.add_argument("--log", default=None, help="also write a candump-format log here")
     ap.add_argument("--no-bus", action="store_true", help="don't open a CAN bus; only write --log (fast, timestamps synthesized)")
     ap.add_argument("--jitter-us", type=float, default=50.0, help="std dev of per-frame timing jitter in --no-bus mode")
@@ -137,8 +146,16 @@ def main():
     rate = args.rate or 1000.0 / (cmd_msgs[joints[0].j.name].cycle_time or 5)
     dt = 1.0 / rate
 
-    bus = None if args.no_bus else can.Bus(interface=args.interface, channel=args.channel)
-    out = Output(bus, args.log, args.channel)
+    # Transport: default to the shared bus from .can_env (socketcan on Linux, udp_multicast on macOS),
+    # same as every other script. --interface/--channel still force a specific backend if given.
+    if args.no_bus:
+        bus = None
+    elif args.interface:
+        bus = can.Bus(interface=args.interface, channel=args.channel)
+    else:
+        bus = open_bus()
+    chan_label = args.channel or (str(bus.channel_info) if bus is not None else "log")
+    out = Output(bus, args.log, chan_label)
 
     t0_wall = time.time()
     sim_clock = t0_wall  # used for --no-bus timestamps
@@ -160,8 +177,12 @@ def main():
         if args.no_bus:
             sim_clock += abs(random.gauss(120e-6, args.jitter_us * 1e-6))
 
-    print(f"[DM] {len(joints)} joints @ {rate:.0f} Hz on "
-          f"{'(log only)' if args.no_bus else f'{args.interface}:{args.channel}'}"
+    tx_period = (1.0 / args.tx_rate) if args.tx_rate and args.tx_rate > 0 else 0.0
+    next_tx_t = 0.0
+
+    print(f"[DM] {len(joints)} joints, integrate @ {rate:.0f} Hz, TX @ "
+          f"{args.tx_rate:.1f} Hz/joint on "
+          f"{'(log only)' if args.no_bus else chan_label}"
           f"{f' -> {args.log}' if args.log else ''}")
 
     # Enable sequence: ENABLE cmd, motor answers with feedback (now status=ENABLED).
@@ -179,15 +200,22 @@ def main():
             t = k * dt
             if args.no_bus:
                 sim_clock = t0_wall + t + 0.01
+            # integrate every tick at the fine rate; TRANSMIT only at tx_rate (CARLA-style sparsity),
+            # so the bus carries ~tx_rate*N_joints fps, not rate*N_joints.
+            emit = (tx_period == 0.0) or (t + 1e-9 >= next_tx_t)
             for sj in joints:
                 n = sj.j.name
                 cmd = sj.command(t)
-                sig = {f"{n}_MIT_{key.upper()}": v for key, v in cmd.items()}
-                out.send(sj.j.can_id, cmd_msgs[n].encode(clamp_to_dbc(cmd_msgs[n], sig)), now())
-                tick_jitter()
+                if emit:
+                    sig = {f"{n}_MIT_{key.upper()}": v for key, v in cmd.items()}
+                    out.send(sj.j.can_id, cmd_msgs[n].encode(clamp_to_dbc(cmd_msgs[n], sig)), now())
+                    tick_jitter()
                 sj.step(cmd, dt)
-                feedback(sj, now())
-                tick_jitter()
+                if emit:
+                    feedback(sj, now())
+                    tick_jitter()
+            if emit and tx_period:
+                next_tx_t += tx_period
             k += 1
             if not args.no_bus:
                 next_deadline += dt
