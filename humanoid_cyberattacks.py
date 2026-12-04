@@ -79,7 +79,8 @@ def main():
     ap.add_argument("--attack", choices=ATTACKS, required=True)
     ap.add_argument("--dbc", default=os.path.join(REPO_DIR, "data", "humanoid.dbc"))
     ap.add_argument("--hz", type=float, default=200.0, help="injection rate (0 = max rate, for DoS)")
-    ap.add_argument("--duration", type=float, default=4.0, help="seconds (0 = until Ctrl+C)")
+    ap.add_argument("--duration", type=float, default=0.0,
+                    help="seconds to run (default 0 = until Ctrl+C, like yes-carla-can)")
     ap.add_argument("--joint", default=JOINTS[0].name,
                     help=f"[spoof] target joint name (default {JOINTS[0].name})")
     ap.add_argument("--p-des", type=float, default=2.2, help="[spoof] target position (rad)")
