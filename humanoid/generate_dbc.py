@@ -1,8 +1,8 @@
 """
-Generate data/damiao.dbc from the joint map in damiao/protocol.py.
+Generate data/humanoid.dbc from the joint map in humanoid/protocol.py.
 
 Usage:
-    python3 -m damiao.generate_dbc [--out data/damiao.dbc] [--cycle-ms 5]
+    python3 -m humanoid.generate_dbc [--out data/humanoid.dbc] [--cycle-ms 5]
 
 Each joint gets four messages:
     <J>_MIT_CMD   ID = CAN_ID           MIT control (p_des, v_des, kp, kd, t_ff)
@@ -94,7 +94,7 @@ def build_dbc(joints, cycle_ms):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", type=Path, default=Path("data/damiao.dbc"))
+    ap.add_argument("--out", type=Path, default=Path("data/humanoid.dbc"))
     ap.add_argument("--cycle-ms", type=int, default=5, help="MIT cmd / feedback period written to the DBC (default 5 ms = 200 Hz)")
     args = ap.parse_args()
 

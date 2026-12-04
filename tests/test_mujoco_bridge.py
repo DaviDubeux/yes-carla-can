@@ -14,7 +14,7 @@ pytest.importorskip("mujoco")
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL = os.path.join(REPO, "models", "dm_pendulum.xml")
-DBC = os.path.join(REPO, "data", "damiao.dbc")
+DBC = os.path.join(REPO, "data", "humanoid.dbc")
 
 
 def _bridge(virtual_channel):
@@ -25,9 +25,14 @@ def _bridge(virtual_channel):
 
 def test_feedback_roundtrips_through_dbc():
     b = _bridge("fb_rt")
-    b.send_master_cmd(p_des=0.0)
-    b.tick()
     n = b.joint.name
+    # the plant is now command-driven: put a hold-at-zero MIT_CMD on the bus, then tick.
+    cmd = b.db.get_message_by_name(f"{n}_MIT_CMD")
+    b.bus.send(can.Message(
+        arbitration_id=cmd.frame_id, is_extended_id=False,
+        data=cmd.encode({f"{n}_MIT_P_DES": 0.0, f"{n}_MIT_V_DES": 0.0,
+                         f"{n}_MIT_KP": 0.0, f"{n}_MIT_KD": 0.0, f"{n}_MIT_T_FF": 0.0})))
+    b.tick()
     rx = next(m for m in iter(lambda: b.bus.recv(timeout=0.1), None)
               if m.arbitration_id == b.fb_msg.frame_id)
     decoded = b.db.decode_message(rx.arbitration_id, rx.data)

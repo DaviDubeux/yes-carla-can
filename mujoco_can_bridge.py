@@ -1,29 +1,31 @@
 #!/usr/bin/env python3
 """
-MuJoCo <-> virtual CAN bridge for the Damiao security platform.
+MuJoCo CAN plant for the Humanoid security platform.
 
 The MuJoCo replacement for can_network/network.py:CAN_Network, and the ONLY place the simulator and
-the bus meet; attacks (inject) and IDS (monitor) attach to the bus and never touch MuJoCo. Each
-control tick, for every Damiao joint that exists in the loaded model:
+the bus meet. This is a PURE PLANT: it generates no commands of its own. It only listens to the bus
+and moves the robot accordingly, so the operator (humanoid_control_gui.py) is a separate node whose
+command packets ride the bus — which is what lets a DoS flood actually starve control. Each tick,
+for every Humanoid joint that exists in the loaded model:
 
+  RX  <joint>_MIT_CMD frame on the bus --> MIT torque law --> data.ctrl[actuator]
+  step mj_step
   TX  MuJoCo state (qpos/qvel/actuator torque) --> <joint>_FB frame --> bus
-  RX  <joint>_MIT_CMD frame on the bus --> MIT torque law --> data.ctrl[actuator] --> mj_step
 
-Physics is driven by whatever is on the bus — legit command or injected spoof — exactly like CARLA's
-recv_msg()->apply_control(). A spoofed <joint>_MIT_CMD from damiao_cyberattacks.py lands in data.ctrl
-like a real one, so the spoofed joint jerks in the viewer while the IDS flags the frame.
+Because physics is driven only by what is on the bus, a spoofed <joint>_MIT_CMD from
+humanoid_cyberattacks.py moves the robot like a real command, and if the bus is flooded hard enough
+the operator's command packets are dropped/delayed and the robot stops responding.
 
-Joint mapping is BY NAME: each entry of damiao/protocol.py:JOINTS whose name matches a MuJoCo
-actuator is wired up; others are ignored. So the same bridge runs the 23-joint Booster T1
+Joint mapping is BY NAME: each entry of humanoid/protocol.py:JOINTS whose name matches a MuJoCo
+actuator is wired up; others are ignored. Same plant runs the 23-joint Booster T1
 (models/T1_23dof.xml) or the 1-DoF stand-in (models/dm_pendulum.xml) with no code change.
 
-Run (macOS or Linux), one terminal each:
-    ./3_mujoco_up.sh                                      # env + MuJoCo sim
-    python3 damiao_cyberattacks.py --attack spoof --joint left_knee_pitch_joint --p-des 1.5
+Usually launched by mujoco_up.sh. The operator GUI, attacker and IDS run as separate processes:
+    python3 humanoid_control_gui.py
+    python3 humanoid_cyberattacks.py --attack spoof --joint left_knee_pitch_joint --p-des 1.5
     python3 mujoco_ids_monitor.py
 """
 import argparse
-import math
 import os
 import time
 
@@ -31,7 +33,7 @@ import can
 import cantools
 
 from can_transport import open_bus
-from damiao.protocol import JOINTS, SystemCommand, parse_system_cmd
+from humanoid.protocol import JOINTS, SystemCommand, parse_system_cmd
 
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -47,7 +49,7 @@ def _clamp_to_dbc(msg_def, values):
 
 
 class _JointBinding:
-    """Links one Damiao joint to its MuJoCo actuator/joint and its DBC messages."""
+    """Links one Humanoid joint to its MuJoCo actuator/joint and its DBC messages."""
     def __init__(self, joint, mj, model, db):
         self.joint = joint
         self.name = joint.name
@@ -130,27 +132,6 @@ class MujocoCanBridge:
             data = b.fb_msg.encode(_clamp_to_dbc(b.fb_msg, vals))
             self.bus.send(can.Message(arbitration_id=b.fb_msg.frame_id, data=data, is_extended_id=False))
 
-    def send_master_cmd(self, p_des, v_des=0.0, kp=40.0, kd=1.0, t_ff=0.0, binding=None):
-        """Legit controller frame for one joint (default: the first bound joint).
-
-        Applied locally AND broadcast: the transport doesn't echo our own frames, so we set it as the
-        current command and also put it on the bus for the IDS/observers. A frame received from
-        another node (the attacker) overrides it in the same tick -> latest-wins, like a real driver.
-        """
-        b = binding or self.bindings[0]
-        b.last_cmd = {"p_des": p_des, "v_des": v_des, "kp": kp, "kd": kd, "t_ff": t_ff}
-        n = b.name
-        vals = {f"{n}_MIT_P_DES": p_des, f"{n}_MIT_V_DES": v_des,
-                f"{n}_MIT_KP": kp, f"{n}_MIT_KD": kd, f"{n}_MIT_T_FF": t_ff}
-        data = b.cmd_msg.encode(_clamp_to_dbc(b.cmd_msg, vals))
-        self.bus.send(can.Message(arbitration_id=b.cmd_msg.frame_id, data=data, is_extended_id=False))
-
-    def drive_all(self, t, mode="hold", amp=0.3, freq=0.25, kp=40.0, kd=1.0):
-        """Built-in legit controller for every bound joint: hold home pose, or a gentle sine."""
-        for i, b in enumerate(self.bindings):
-            p = amp * math.sin(2 * math.pi * freq * t + i * math.pi / 5) if mode == "sine" else 0.0
-            self.send_master_cmd(p_des=p, kp=kp, kd=kd, binding=b)
-
     def tick(self):
         self._drain_commands()
         self._apply_mit()
@@ -161,20 +142,16 @@ class MujocoCanBridge:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default=os.path.join(REPO_DIR, "models", "T1_23dof.xml"))
-    ap.add_argument("--dbc", default=os.path.join(REPO_DIR, "data", "damiao.dbc"))
+    ap.add_argument("--dbc", default=os.path.join(REPO_DIR, "data", "humanoid.dbc"))
     ap.add_argument("--rate", type=float, default=200.0, help="control rate Hz")
     ap.add_argument("--duration", type=float, default=0.0, help="seconds (0 = until Ctrl+C)")
-    ap.add_argument("--master", choices=["off", "hold", "sine"], default="hold",
-                    help="built-in legit controller for all joints")
-    ap.add_argument("--amp", type=float, default=0.3, help="sine amplitude (rad)")
-    ap.add_argument("--freq", type=float, default=0.25, help="sine frequency (Hz)")
     ap.add_argument("--view", action="store_true", help="open the MuJoCo viewer")
     args = ap.parse_args()
 
     bridge = MujocoCanBridge(args.model, args.dbc)
     dt = 1.0 / args.rate
-    print(f"[bridge] model={os.path.basename(args.model)}  joints wired={len(bridge.bindings)}/"
-          f"{len(JOINTS)}  bus={bridge.bus.channel_info}  rate={args.rate:.0f}Hz master={args.master}")
+    print(f"[plant] model={os.path.basename(args.model)}  joints wired={len(bridge.bindings)}/"
+          f"{len(JOINTS)}  bus={bridge.bus.channel_info}  rate={args.rate:.0f}Hz  (bus-driven; no master)")
 
     viewer = None
     if args.view:
@@ -185,13 +162,12 @@ def main():
     next_deadline = t0
     try:
         while True:
-            t = time.perf_counter() - t0
-            if args.duration and t >= args.duration:
+            if args.duration and time.perf_counter() - t0 >= args.duration:
                 break
-            if args.master != "off":
-                bridge.drive_all(t, mode=args.master, amp=args.amp, freq=args.freq)
             bridge.tick()
             if viewer is not None:
+                if not viewer.is_running():
+                    break
                 viewer.sync()
             next_deadline += dt
             sleep = next_deadline - time.perf_counter()
@@ -200,7 +176,7 @@ def main():
             else:
                 next_deadline = time.perf_counter()
     except KeyboardInterrupt:
-        print("\n[bridge] stopped")
+        print("\n[plant] stopped")
     finally:
         if viewer is not None:
             viewer.close()

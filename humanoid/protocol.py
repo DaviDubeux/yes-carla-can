@@ -1,6 +1,7 @@
 """
-Damiao (DM) actuator CAN protocol — reference implementation.
+Humanoid actuator CAN protocol — reference implementation.
 
+Implements the Damiao (DM) MIT-mode CAN protocol used by the robot's joint motors.
 Sources (checked 2026-12-03):
   - Seeed wiki, DM series:           https://wiki.seeedstudio.com/damiao_series/
   - Vendor-endorsed Python SDK:      https://github.com/cmjang/DM_Control_Python (DM_CAN.py)
@@ -101,13 +102,13 @@ class Joint:
 # MuJoCo bridge maps each one by name. CAN_IDs are 0x01..0x17; feedback (MST_ID) is spaced to a
 # 0x400 base so the ids never collide with MIT (CAN_ID) / POS_VEL (0x100+) / VEL (0x200+).
 #
-# PLACEHOLDERS, pending the team's real Damiao specs:
+# PLACEHOLDERS, pending the team's real Humanoid specs:
 #   - `model` per joint is the smallest catalog DM whose TMAX covers the T1 MJCF forcerange
 #     (N.m): head ±7, arms ±38.3, waist/hips ±68-98.8, knees ±130.5, ankle_pitch ±73.1,
 #     ankle_roll ±17.2. This sets the DBC pos/vel/torque scaling — swap for the real motors
 #     (and their DMTool PMAX/VMAX/TMAX) when known, then regenerate the DBC.
 #   - CAN_ID / MST_ID are sequential, not the real bus addresses.
-# Regenerate after editing:  python3 -m damiao.generate_dbc
+# Regenerate after editing:  python3 -m humanoid.generate_dbc
 _FB_BASE = 0x400
 
 def _t1_joint(name, model, idx):

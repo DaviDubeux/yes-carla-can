@@ -1,0 +1,16 @@
+# Dependencies for the MuJoCo CAN-security platform (macOS / Linux, no CARLA).
+#
+# The full requirements.txt pins carla==0.9.15, which has no macOS build and makes the whole
+# install fail on a Mac. This file is the minimal set the MuJoCo platform actually imports:
+#   plant/viewer, operator GUI, the virtual CAN bus, DBC codec, and the udp_multicast transport.
+#
+# Install into your project env:
+#   pip install -r requirements-mujoco.txt
+#
+mujoco                 # simulator + passive viewer (ships mjpython on macOS)
+pygame==2.6.1          # operator control GUI (humanoid_control_gui.py)
+python-can==4.6.1      # virtual CAN bus (socketcan on Linux, udp_multicast on macOS)
+cantools==40.7.1       # DBC encode/decode (humanoid.dbc)
+msgpack==1.1.0         # required by python-can's udp_multicast backend
+numpy==2.0.2           # used by the bridge / mujoco
+pytest                 # test suite (tests/)

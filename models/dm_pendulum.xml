@@ -5,7 +5,7 @@
   command visibly swing the rod, so the attack has an obvious physical effect in the viewer.
 
   The joint/actuator are named "left_knee_pitch_joint" so the bridge maps them by name to that
-  entry of damiao/protocol.py:JOINTS (same path as the full T1). Rename to any JOINTS entry to
+  entry of humanoid/protocol.py:JOINTS (same path as the full T1). Rename to any JOINTS entry to
   exercise a different motor. The full robot is models/T1_23dof.xml — same bridge, no code change.
 -->
 <mujoco model="dm_pendulum">

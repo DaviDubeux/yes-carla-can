@@ -182,3 +182,9 @@ carla-0-9-15.tar.gz
 # The pendulum stand-in (models/dm_pendulum.xml) stays tracked; the tests need it.
 models/meshes/
 models/T1_23dof.xml
+
+# Runtime artifacts from mujoco_up.sh (bus config, detached-process PIDs, logs)
+.can_env
+.mujoco_pids
+plant.log
+gui.log

@@ -2,7 +2,7 @@
 
 The MuJoCo replacement for the CARLA half of yes-carla-can. Same idea — a simulator feeds a virtual
 CAN bus, attacks inject on it, an IDS reads it — but physics comes from MuJoCo and the bus speaks the
-Damiao DBC (`data/damiao.dbc`). Runs natively on **macOS** (no Linux/SocketCAN required) and on Linux.
+Humanoid DBC (`data/humanoid.dbc`). Runs natively on **macOS** (no Linux/SocketCAN required) and on Linux.
 
 ## What's here
 
@@ -10,9 +10,9 @@ Damiao DBC (`data/damiao.dbc`). Runs natively on **macOS** (no Linux/SocketCAN r
 |---|---|
 | `mujoco_up.sh` / `mujoco_down.sh` | bring the environment up / down (like `1_up`/`2_down_environment.sh`) |
 | `can_transport.py` | picks the bus backend; auto-reads `.can_env` so every terminal shares one bus |
-| `models/dm_pendulum.xml` | minimal 1-DoF MuJoCo stand-in for one Damiao joint |
+| `models/dm_pendulum.xml` | minimal 1-DoF MuJoCo stand-in for one Humanoid joint |
 | `mujoco_can_bridge.py` | the bridge = MuJoCo <-> CAN (replaces `can_network/network.py:CAN_Network`) |
-| `damiao_cyberattacks.py` | attacks on the bus: `spoof` / `dos` / `replay` (like `cyberattacks_module.py`) |
+| `humanoid_cyberattacks.py` | attacks on the bus: `spoof` / `dos` / `replay` (like `cyberattacks_module.py`) |
 | `mujoco_ids_monitor.py` | inter-arrival-time IDS on the bus (like `intrusion_detection_module.py`) |
 | `tests/test_mujoco_bridge.py` | closed-loop test: a spoof physically moves the joint; feedback round-trips |
 
@@ -34,7 +34,7 @@ pip install mujoco python-can cantools msgpack      # deps (add to your venv)
 # terminal 1 — environment + simulator (opens the MuJoCo viewer)
 ./mujoco_up.sh
 # terminal 2 — attacker: pull the joint to a spoofed angle
-python3 damiao_cyberattacks.py --attack spoof --p-des 2.2
+python3 humanoid_cyberattacks.py --attack spoof --p-des 2.2
 # terminal 3 — IDS
 python3 mujoco_ids_monitor.py
 # when done
@@ -51,8 +51,8 @@ with 0 false positives on clean traffic and reliable detection during the attack
 ## Scaling to the Booster T1
 
 1. Replace `models/dm_pendulum.xml` with the booster_gym T1 MJCF (meshes + model; no STL conversion).
-2. Replace the placeholder `damiao/protocol.py:JOINTS` with the real per-joint `(model, ESC_ID,
-   MST_ID)` map, then `python3 -m damiao.generate_dbc`.
-3. In the bridge, map each MuJoCo joint/actuator index to its Damiao joint (today it's the single
+2. Replace the placeholder `humanoid/protocol.py:JOINTS` with the real per-joint `(model, ESC_ID,
+   MST_ID)` map, then `python3 -m humanoid.generate_dbc`.
+3. In the bridge, map each MuJoCo joint/actuator index to its Humanoid joint (today it's the single
    index 0). Nothing else changes — attacks, IDS and transport are joint-agnostic.
 ```

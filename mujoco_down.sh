@@ -1,12 +1,21 @@
 #!/usr/bin/env bash
 # Bring the MuJoCo CAN-security environment DOWN, yes-carla-can style.
-# Mirrors 2_down_environment.sh / damiao_vcan_down.sh: stop the bridge, remove the vcan links
+# Mirrors 2_down_environment.sh / humanoid_vcan_down.sh: stop the bridge, remove the vcan links
 # (Linux), and clear the shared channel config. Safe to run even if nothing is up.
 set -uo pipefail
 cd "$(dirname "$0")"
 
-# Stop the bridge if it's still running (foreground Ctrl+C usually handles this already).
+# Stop the detached plant and operator GUI. Prefer the recorded PIDs, then sweep by name.
+if [ -f .mujoco_pids ]; then
+    while read -r pid; do
+        [ -n "$pid" ] && kill "$pid" 2>/dev/null || true
+    done < .mujoco_pids
+    rm -f .mujoco_pids
+fi
 pkill -f "mujoco_can_bridge.py" 2>/dev/null || true
+pkill -f "humanoid_control_gui.py" 2>/dev/null || true
+# keep plant.log / gui.log — they're the only record of why a window failed to open.
+# (they're gitignored and get truncated on the next ./mujoco_up.sh)
 
 if [ "$(uname -s)" = "Linux" ]; then
     VCAN="${VCAN_INTERFACE:-vcan0}"

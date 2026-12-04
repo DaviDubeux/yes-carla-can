@@ -1,11 +1,11 @@
 """
-Damiao DBC round-trip tests.
+Humanoid DBC round-trip tests.
 
 1. Bit layout: bytes packed by the reference (SDK-equivalent) packer decode through the DBC to
    exactly the SDK's uint_to_float values -> start bits / lengths / byte order are right.
 2. Scaling: DBC encode -> decode lands within 1 LSB of the input over the whole range.
 3. DBC encode vs reference packer: raw values differ by at most 1 LSB (SDK truncates, cantools rounds).
-4. The generated data/damiao.dbc on disk is in sync with the joint map.
+4. The generated data/humanoid.dbc on disk is in sync with the joint map.
 """
 import math
 import random
@@ -15,13 +15,13 @@ from pathlib import Path
 import cantools
 import pytest
 
-from damiao.generate_dbc import build_dbc
-from damiao.protocol import (
+from humanoid.generate_dbc import build_dbc
+from humanoid.protocol import (
     JOINTS, KD_MAX, KP_MAX, SystemCommand, pack_feedback, pack_mit_cmd, parse_system_cmd,
     system_cmd_payload, unpack_feedback, unpack_mit_cmd,
 )
 
-DBC_PATH = Path(__file__).resolve().parent.parent / "data" / "damiao.dbc"
+DBC_PATH = Path(__file__).resolve().parent.parent / "data" / "humanoid.dbc"
 N_SAMPLES = 2000
 
 
@@ -54,8 +54,8 @@ def _edges(j):
 
 
 def test_dbc_file_matches_joint_map():
-    assert DBC_PATH.exists(), "run: python3 -m damiao.generate_dbc"
-    assert DBC_PATH.read_text() == build_dbc(JOINTS, 5), "data/damiao.dbc is stale, regenerate it"
+    assert DBC_PATH.exists(), "run: python3 -m humanoid.generate_dbc"
+    assert DBC_PATH.read_text() == build_dbc(JOINTS, 5), "data/humanoid.dbc is stale, regenerate it"
 
 
 def test_ids(db):

@@ -1,4 +1,4 @@
-"""Damiao (DM) actuator CAN protocol support: model limits, joint map, DBC generation, reference packing."""
+"""Humanoid (DM) actuator CAN protocol support: model limits, joint map, DBC generation, reference packing."""
 from .protocol import (
     MODEL_LIMITS,
     KP_MAX,
